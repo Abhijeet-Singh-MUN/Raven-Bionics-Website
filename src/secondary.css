@@ -327,7 +327,7 @@ body[data-page="technology"] .footer-base a[href="#main"] {
   line-height: 1.65;
 }
 .research-categories {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   margin-top: clamp(24px, 4vw, 40px);
   border-color: var(--publication-rule);
 }
@@ -403,19 +403,6 @@ body[data-page="technology"] .footer-base a[href="#main"] {
   max-width: 58ch;
   font-size: clamp(17px, 1.55vw, 22px);
   line-height: 1.55;
-}
-.article-heading time {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  margin-top: 23px;
-  letter-spacing: 0.025em;
-}
-.article-heading time::after {
-  content: "";
-  flex: 1;
-  max-width: 19rem;
-  border-top: 1px solid var(--exhibit-rule);
 }
 .article-figure {
   max-width: 64rem;
@@ -514,6 +501,10 @@ body[data-page="technology"] .footer-base a[href="#main"] {
   .research-categories {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .research-categories a:last-child {
+    grid-column: 1 / -1;
+    border-inline-start: 0;
+  }
   .research-categories a:nth-child(3) {
     border-inline-start: 0;
   }
@@ -563,5 +554,135 @@ body[data-page="technology"] .footer-base a[href="#main"] {
   }
   .archive .study-id .study-date {
     margin-inline-start: 10px;
+  }
+}
+
+/* Publication metadata, source links and the literature collection. */
+.landscape-link {
+  display: inline-flex;
+}
+.landscape .archive-intro h1 {
+  margin-top: 0;
+}
+.literature-list {
+  margin: clamp(14px, 2vw, 23px) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--publication-rule);
+  list-style: none;
+}
+.literature-list > li {
+  padding-block: clamp(16px, 2.4vw, 29px);
+  border-bottom: 1px solid var(--border-light);
+}
+.literature-list h3 {
+  max-width: 46ch;
+  font: 400 clamp(27px, 3vw, 40px)/1.12 var(--serif);
+}
+.literature-list h3 a:is(:hover, :focus-visible) {
+  color: var(--research-title-active);
+}
+.literature-list h3 .arrow {
+  display: inline-block;
+  width: 0.53em;
+  height: 0.53em;
+  color: var(--editorial-link);
+  vertical-align: baseline;
+}
+.literature-list p {
+  max-width: 65ch;
+  margin-top: 6px;
+  color: var(--text-muted);
+}
+.literature-list .literature-source {
+  color: var(--editorial-link);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.publication-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.7rem;
+  margin-top: 22px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.publication-byline a {
+  color: var(--editorial-link);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.article-heading .publication-date {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0.35rem;
+  margin-top: 8px;
+  letter-spacing: 0.025em;
+}
+.article-heading .publication-date time {
+  font-variant-numeric: tabular-nums;
+}
+.article-heading .publication-edition {
+  margin-top: 9px;
+  font-size: 14px;
+}
+.article-image-link {
+  display: block;
+}
+.article-image-link:focus-visible {
+  outline-offset: -4px;
+}
+.article-body strong {
+  color: var(--text-primary);
+  font-weight: 650;
+}
+.article-body .original-publication {
+  margin: clamp(27px, 4vw, 42px) 0 0;
+  padding-block: 15px 0;
+}
+.article-body .original-publication .text-link {
+  margin-top: 0;
+  color: var(--editorial-link);
+  font-weight: 650;
+  text-decoration: none;
+}
+.article-body .original-publication .text-link:hover {
+  color: var(--text-primary);
+}
+.article-body .original-publication + .text-link {
+  margin-top: 15px;
+}
+.article-body .publication-sequence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-block: 17px 14px;
+  padding: 14px 16px;
+  list-style: none;
+  background: var(--reading-stone);
+  border-block: 1px solid var(--exhibit-rule);
+}
+.article-body .publication-sequence li {
+  color: var(--petrol);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+.publication-sequence li:not(:last-child)::after {
+  content: "→" / "";
+  margin-inline-start: 10px;
+  color: var(--editorial-link);
+}
+
+@media (max-width: 540px) {
+  .article-body .publication-sequence {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .publication-sequence li:not(:last-child)::after {
+    content: "↓" / "";
+    display: block;
+    margin: 2px 0 0;
   }
 }

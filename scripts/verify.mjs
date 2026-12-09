@@ -13,6 +13,9 @@ function descendants(dir) {
 }
 const files = descendants(dist);
 const pages = files.filter((file) => file.endsWith(".html"));
+const canonicalPages = pages.filter((page) =>
+  !readFileSync(page, "utf8").includes('name="robots" content="noindex"'),
+);
 const mount = new URL("https://example.test/preview/raven/");
 function checkReference(reference, pageUrl) {
   const url = new URL(reference.replaceAll("&amp;", "&"), pageUrl);
@@ -64,8 +67,8 @@ test("every static page works from a hosting subdirectory", () => {
 test("sitemap, canonical addresses and published social image agree", () => {
   const xml = readFileSync(join(dist, "sitemap.xml"), "utf8");
   const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(new Set(locations).size, pages.length);
-  for (const page of pages) {
+  assert.equal(new Set(locations).size, canonicalPages.length);
+  for (const page of canonicalPages) {
     const html = readFileSync(page, "utf8");
     const canonical = html.match(/rel="canonical" href="([^"]+)"/)[1];
     assert.ok(locations.includes(canonical));
@@ -127,11 +130,53 @@ test("Golden Woodland and the approved homepage graphics ship without comparison
     const text = readFileSync(file, "utf8");
     assert.doesNotMatch(text, /raven-bionics\.theme|theme-bootstrap|theme-trigger|theme-choice|data-theme=|data-design-|design-preview|previewTheme|--seam-/, file);
   }
-  for (const page of pages) {
+  for (const page of canonicalPages) {
     const html = readFileSync(page, "utf8");
     assert.ok(html.includes('name="theme-color" content="#0c1d17"'), page);
   }
   const home = readFileSync(join(dist, "index.html"), "utf8");
   assert.equal((home.match(/class="application-icon"/g) ?? []).length, 3);
   assert.match(home, /<figure class="core-concept">.*?<figcaption>Conceptual grouping<\/figcaption>/);
+});
+
+test("the archive and homepage link to the consolidated publications", () => {
+  const archive = readFileSync(join(dist, "research/index.html"), "utf8");
+  const home = readFileSync(join(dist, "index.html"), "utf8");
+  const groups = [
+    ["incremental-computation", "technical-proof"],
+    ["measurable-collective-intelligence", "research-articles"],
+    ["semantic-spatial-representations", "engineering-notes"],
+    ["adversarial-environments", "perspectives"],
+    ["intelligence-as-a-multi-body-system", "perspectives"],
+    ["structuring-high-dimensional-latent-spaces", "perspectives"],
+  ];
+  for (const [slug, group] of groups) {
+    assert.ok(archive.includes('href="../research/' + slug + '/"'));
+    const article = readFileSync(join(dist, "research", slug, "index.html"), "utf8");
+    assert.ok(article.includes('href="../../research/#' + group + '"'));
+    assert.ok(article.includes('href="https://www.linkedin.com/in/abhijeet-singh-9aa09b190/"'));
+    assert.ok(article.includes("Founder, Raven Bionics"));
+  }
+  const highlights = [...home.matchAll(/href="\.\/research\/([^"]+)\/" class="study-row"/g)].map((entry) => entry[1]);
+  assert.deepEqual(highlights, groups.slice(0, 3).map(([slug]) => slug));
+  assert.ok(archive.includes('href="#research-landscape"'));
+  const literature = readFileSync(join(dist, "research/landscape/index.html"), "utf8");
+  assert.equal([...literature.matchAll(/href="https:\/\/(?:doi\.org|arxiv\.org)\//g)].length, 10);
+});
+
+test("superseded publication URLs redirect to canonical editions", () => {
+  const cloudflare = readFileSync(join(dist, "_redirects"), "utf8");
+  const aliases = [
+    ["adaptive-3d-reconstruction", "semantic-spatial-representations"],
+    ["multi-agent-coordination", "measurable-collective-intelligence"],
+  ];
+  for (const [slug, target] of aliases) {
+    const legacy = "/research/" + slug;
+    const canonical = "/research/" + target + "/";
+    assert.ok(cloudflare.includes(legacy + "/ " + canonical + " 301"));
+    assert.ok(cloudflare.includes(legacy + " " + canonical + " 301"));
+    const html = readFileSync(join(dist, legacy.slice(1), "index.html"), "utf8");
+    assert.ok(html.includes('name="robots" content="noindex"'));
+    assert.ok(html.includes('http-equiv="refresh" content="0;url=../..' + canonical + '"'));
+  }
 });

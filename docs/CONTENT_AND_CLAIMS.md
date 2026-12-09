@@ -6,7 +6,9 @@ Raven Bionics is an independent, research-led technology venture focused on spat
 
 Edit company identity, homepage copy and the public contact address in src/content/site.ts. The shared Work with Us footer displays contact@ravenbionics.com and uses the same address in the mail link. Confirm receiving and replying before publication. Technology page content lives in src/content/technology.ts.
 
-Add to `studies` in `src/content/research.ts` with a stable slug, category, display date, title, summary, optional figure, sections and internal provenance. Archive entries use one of the four research category IDs in `group`. Homepage selections use `featured: true` and should be curated to approximately three entries. Founder writing uses `publishedAt` for ordering, and `originalUrl` for a discreet original LinkedIn publication link. The public research pages deliberately do not show a general Sources section; verified experimental notes and CSV supporting numerical claims remain stored with media. The archive, permanent article and sitemap are generated automatically. A record can include the existing workload comparison table via resultsTable. Add new measurement tables with their own definitions and scope. Dates describe the study or catalogue publication as documented in its source notes.
+Add authored publications to `studies` in `src/content/research.ts`. Set a stable slug, one of the four authored categories, the approved title and summary, and the original publication link. Add an original publication date only when verified. Article sections support paragraphs, emphasis, lists, a control sequence and the application measurements table. Preserve the meanings and units of benchmarks when editing tables or figures.
+
+The homepage displays the three featured entries in their editorial order and keeps the existing metrics. The Research Landscape is the fifth archive category. Add external papers to `src/content/landscape.ts` with their authors, venue, year, a short description and a primary link. The canonical sitemap lists the archive, six authored articles and the separate literature page. The two superseded publication routes use Cloudflare Pages redirects and a static fallback on other hosts.
 
 ## Research program
 
@@ -21,8 +23,8 @@ The homepage introduces spatial intelligence, collective intelligence, adaptive 
 
 Terrain and raven imagery are illustrative. The Technology page gives future directions and possible applications their own sections. Record supporting evidence before promoting an objective to a demonstrated result. The source simulator repository is private; publish only reviewed extracts suitable for this public website.
 
-## Editorial status (26 November 2026)
+## Publication collection
 
-The archive now groups two measured technical studies and four shortened, founder-authored LinkedIn writings/development notes. Publication metadata and original URLs are preserved where available. Website titles/teasers are edited summaries, not verbatim reproductions or peer-reviewed paper claims. The generated architecture illustration is retained in the asset inventory but removed from the homepage and spatial-memory article. The featured research section uses the founder-supplied 15 November 2026 screenshot showing the scene and full-memory point-cloud view. Its visible ex-incremental-parts code v6 label identifies the loaded profile. Commit, seed and settings remain unverified. On-screen FPS is a momentary observation and does not establish an additional benchmark.
+The public collection contains the condensed website editions of the two principal LinkedIn articles, one engineering note and three research perspectives. The literature collection is credited to the external authors. The November simulator screenshot in the engineering note illustrates a later run. The performance figure reports the range of the four browser runs per implementation. The matched-input CPU and memory results remain separate from those browser measurements.
 
 The private Raven strategy repository is not a public source; do not copy business scenarios, personal information or confidential future plans into this website. Keep current implementation claims distinct from potential Physical AI/world model/ML research directions.

@@ -37,8 +37,8 @@ export function Technology({ to }: { to: LinkTo }) {
           <p className="technology-lead">{technology.platform}</p>
           <PlatformMedia to={to} />
           <div className="section-links">
-            <a className="text-link" href={to("research/adaptive-3d-reconstruction/")}>
-              See the spatial memory experiment <Arrow />
+            <a className="text-link" href={to("research/semantic-spatial-representations/")}>
+              See the spatial memory engineering note <Arrow />
             </a>
           </div>
         </div>

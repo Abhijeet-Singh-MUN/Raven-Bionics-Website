@@ -2,7 +2,8 @@ import { defineConfig, loadEnv } from "vite";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { renderPage, routes } from "./src/render";
+import { renderPage, renderResearchRedirect, routes } from "./src/render";
+import { researchRedirects } from "./src/content/research";
 
 const project = dirname(fileURLToPath(import.meta.url));
 const pages = resolve(project, ".pages");
@@ -15,10 +16,16 @@ export default defineConfig(({ mode }) => {
       ? "https://" + env.VERCEL_PROJECT_PRODUCTION_URL
       : "https://abhijeet-singh-mun.github.io/Raven-Bionics-Website/");
   const siteUrl = new URL(origin.endsWith("/") ? origin : origin + "/").href;
-  const input = routes.map((route) => {
+  const routeInputs = routes.map((route) => {
     const file = resolve(pages, route, "index.html");
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, renderPage(route, siteUrl));
+    return file;
+  });
+  const redirects = researchRedirects.map(({ from, to }) => {
+    const file = resolve(pages, from, "index.html");
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, renderResearchRedirect(from, to, siteUrl));
     return file;
   });
   const robots =
@@ -35,12 +42,20 @@ export default defineConfig(({ mode }) => {
     build: {
       outDir: resolve(project, "dist"),
       emptyOutDir: true,
-      rollupOptions: { input },
+      rollupOptions: { input: [...routeInputs, ...redirects] },
     },
     plugins: [
       {
         name: "publication-files",
         generateBundle() {
+          this.emitFile({
+            type: "asset",
+            fileName: "_redirects",
+            source: researchRedirects.flatMap(({ from, to }) => [
+              `/${from} /${to} 301`,
+              `/${from.slice(0, -1)} /${to} 301`,
+            ]).join("\n") + "\n",
+          });
           this.emitFile({
             type: "asset",
             fileName: "robots.txt",

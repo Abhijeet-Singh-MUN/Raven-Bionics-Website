@@ -19,66 +19,41 @@ export const researchCategories = [
     label: "Perspectives & Outlook",
     description: "Broader scientific questions, technological trajectories and emerging possibilities.",
   },
+  {
+    id: "research-landscape",
+    label: "Research Landscape",
+    description: "Selected scientific literature from the fields that intersect with our research.",
+  },
 ] as const;
 
-type ResearchGroup = (typeof researchCategories)[number]["id"];
+export type ResearchGroup = Exclude<(typeof researchCategories)[number]["id"], "research-landscape">;
+
+type PublicationBlock =
+  | { type: "paragraph" | "emphasis"; text: string }
+  | { type: "list" | "sequence"; items: string[] }
+  | { type: "measurements" };
 
 export type Study = {
   slug: string;
-  resultsTable?: boolean;
   group: ResearchGroup;
-  featured?: boolean;
-  originalUrl?: string;
   title: string;
-  category: string;
-  date: string;
-  publishedAt?: string;
   summary: string;
-  sections: { heading: string; paragraphs: string[] }[];
-  figure?: { src: string; alt: string; caption: string };
-  sources: { label: string; url: string }[];
+  original: { kind: "article" | "update" | "perspective"; href: string; date?: string };
+  featured?: boolean;
+  figure?: { src: string; alt: string; caption: string; width: number; height: number };
+  sections: { heading?: string; blocks: PublicationBlock[] }[];
 };
 
-export type ResearchMetric = {
-  label: string;
-  before: string;
-  after: string;
-  unit: string;
+export const researchAuthor = {
+  name: "Abhijeet Singh",
+  affiliation: "Founder, Raven Bionics",
+  profile: "https://www.linkedin.com/in/abhijeet-singh-9aa09b190/",
 };
 
-// The browser measures use the common 180-second window. The final two rows
-// describe a separate equal-input Node fixture with 35,938 object cells.
-export const metrics: ResearchMetric[] = [
-  {
-    label: "Median application frame rate",
-    before: "0.59",
-    after: "11.51",
-    unit: "FPS",
-  },
-  {
-    label: "LiDAR ray throughput",
-    before: "897",
-    after: "5,080",
-    unit: "rays/s",
-  },
-  {
-    label: "Semantic observation throughput",
-    before: "659",
-    after: "3,812",
-    unit: "observations/s",
-  },
-  {
-    label: "Matched CPU processing time",
-    before: "550.4",
-    after: "6.7",
-    unit: "ms",
-  },
-  {
-    label: "Matched retained JS heap",
-    before: "31.33",
-    after: "44.83",
-    unit: "MB",
-  },
+export const metrics = [
+  { label: "Median application frame rate", unit: "FPS", before: "0.59", after: "11.51" },
+  { label: "LiDAR ray throughput", unit: "rays/s", before: "897", after: "5,080" },
+  { label: "Semantic observation throughput", unit: "observations/s", before: "659", after: "3,812" },
 ];
 
 export const researchArchive = {
@@ -86,117 +61,89 @@ export const researchArchive = {
   description: "Our research explores the scientific and engineering foundations of spatial intelligence, collective behavior and autonomous systems.",
   intro: [
     "Our research explores the scientific and engineering foundations of spatial intelligence, collective behavior and autonomous systems.",
-    "This archive brings together technical experiments, research articles, engineering developments and broader perspectives on the evolution of artificial intelligence and robotics."
-  ]
+    "This archive brings together technical experiments, research articles, engineering developments and broader perspectives on the evolution of artificial intelligence and robotics.",
+  ],
 };
+
+export const researchRedirects = [
+  { from: "research/adaptive-3d-reconstruction/", to: "research/semantic-spatial-representations/" },
+  { from: "research/multi-agent-coordination/", to: "research/measurable-collective-intelligence/" },
+] as const;
 
 export const studies: Study[] = [
   {
-    slug: "adaptive-3d-reconstruction",
-    title: "How Spatial Memory Guides Selective Sensing",
-    category: "Implementation study",
-    group: "technical-proof",
-    featured: true,
-    date: "18 November 2026",
-    publishedAt: "2026-11-18",
-    summary:
-      "How simulated agents organize range observations into a shared spatial record and decide which areas deserve another look.",
-    sections: [
-      {
-        heading: "Where should a system look next?",
-        paragraphs: [
-          "A range return provides evidence at a location. A second observation of the same surface can confirm a boundary, add detail or repeat what the system already knows. This raises a practical question for robots with limited sensing time: which regions merit another look?",
-          "The prototype explores that question with simulated agents. Each agent can cast range rays and receive camera detections derived from scene metadata. The simulator supplies pose and object identity.",
-        ],
-      },
-      {
-        heading: "From a return to a spatial record",
-        paragraphs: [
-          "A sparse grid holds evidence in world coordinates. Sampled positions along a ray can receive free-space evidence, while its endpoint records a surface return. Object-centered voxel trees maintain local observations at multiple resolutions. A semantic graph associates evidence with simulated objects and their relationships.",
-          "A heuristic attention policy can direct additional sensing toward areas of interest. Telemetry records the resulting observations and workload. This makes it possible to study the cost of additional sensing separately from the amount of new spatial evidence it produces.",
-        ],
-      },
-      {
-        heading: "From sensing to action",
-        paragraphs: [
-          "Simulated range rays and metadata-derived camera detections supply spatial evidence; a sparse grid, object-centered voxel structures and a scene graph organize it; attention logic chooses regions for further observation. Telemetry helps evaluate the costs and outcomes.",
-          "A separate controlled replay against the actual memory implementation recorded 2,048 seed returns on a test surface and 1,728 surface or mixed leaf cells after repeated observations. These counts describe a specific fixture, not whole-environment reconstruction quality.",
-        ],
-      },
-      {
-        heading: "What remains open",
-        paragraphs: [
-          "This is an implementation study of evidence storage and sensing priorities. Geometric accuracy, pose estimation from raw sensors, learned image recognition and physical navigation performance require independent evaluation. Useful next comparisons include matched sensing budgets and known surface geometry.",
-        ],
-      },
-    ],
-    sources: [
-      {
-        label: "Spatial memory figure and implementation notes (text)",
-        url: "/media/research/spatial-memory-notes.txt",
-      },
-    ],
-  },
-  {
     slug: "incremental-computation",
-    resultsTable: true,
-    title: "Incremental Computation for Spatial Memory",
-    category: "Performance study",
     group: "technical-proof",
+    title: "Scaling Spatial Intelligence: Optimizing Adaptive 3D Reconstruction Through Incremental Computation",
+    summary: "An experimental investigation into incremental computation, adaptive spatial representations and the computational trade-offs that emerge as autonomous systems accumulate knowledge.",
     featured: true,
-    date: "9 November 2026",
-    publishedAt: "2026-11-09",
-    summary:
-      "A comparison of seven historical implementations examines the time and memory cost of keeping a growing spatial record useful to 24 simulated agents.",
+    original: { kind: "article", href: "https://www.linkedin.com/pulse/scaling-spatial-intelligence-optimizing-adaptive-3d-through-singh-cpqrc/" },
     figure: {
-      src: "/media/research/application-throughput.svg",
+      src: "media/research/application-throughput.svg",
+      width: 920,
+      height: 460,
       alt: "Median frame rates across the original Baseline and versions 1 through 6 were 0.59, 1.01, 1.07, 1.05, 1.64, 13.02 and 11.51 FPS. Range bars span four runs per version.",
-      caption:
-        "Application frame rate on one host. Each marker is the median of four instrumented runs over the first 180 wall-clock seconds. The vertical line spans the observed range.",
+      caption: "Application frame rate on one host. Each marker is the median of four instrumented runs over the first 180 wall-clock seconds. The vertical line spans the observed range.",
     },
     sections: [
       {
-        heading: "The cost of revisiting evidence",
-        paragraphs: [
-          "As the spatial record grew, common queries repeatedly walked object trees, gathered candidate parts and prepared display geometry. The six successive revisions tested whether maintaining selected results as observations arrive could reduce the cost of each update.",
-          "Changes included incremental candidate lists, cached bounds, maintained counters, hierarchical summaries, a broad-phase scene query and incremental point-cloud preparation.",
+        blocks: [
+          { type: "paragraph", text: "An autonomous robot revisits a building it has already observed. Its sensors capture new information that may strengthen existing evidence, reveal additional spatial detail, or improve its understanding of the object." },
+          { type: "paragraph", text: "But should processing that observation require searching the entire object again, recalculating information that hasn't changed, and rebuilding spatial representations already held in memory?" },
+          { type: "paragraph", text: "This was one of the computational challenges we encountered while developing Raven Bionics' multi-agent robotics simulator." },
+          { type: "paragraph", text: "Over six successive optimization implementations, we investigated these bottlenecks, introduced incremental alternatives, and evaluated their effects through controlled experiments." },
         ],
       },
       {
-        heading: "Matched windows and matched inputs",
-        paragraphs: [
-          "The browser comparison used the original Baseline and six historical revisions in a 24-agent simulation. Each version ran on the same host with fixed canvas dimensions and sensor settings. Two scene seeds and two repetitions produced four records per version. The analysis used the first 180 wall-clock seconds of each record.",
-          "The separate Node fixture replayed identical ordered observations against an object tree with 35,938 allocated cells. Each timed sample applied 96 observations and requested a graph summary. Matching evidence hashes and cell counts provided a check on the stored output.",
+        heading: "Making computation follow changed information",
+        blocks: [
+          { type: "paragraph", text: "Our architecture combines sparse world-space memory, adaptive object-centred voxel structures and a semantic scene graph. Together, these representations organize observations and inform subsequent sensing and attention decisions." },
+          { type: "paragraph", text: "As spatial information accumulated, individual observations could trigger extensive computation even when the changes themselves were relatively localized." },
+          { type: "paragraph", text: "The principle guiding our optimization work was straightforward:" },
+          { type: "emphasis", text: "Preserve valid derived information, identify what has changed, and recompute only what depends on those changes." },
+          { type: "paragraph", text: "Across the six implementations, we applied this principle to semantic candidate retrieval, geometric calculations, maintained statistics, hierarchical object summaries, scene-level raycasting and point-cloud preparation." },
+          { type: "paragraph", text: "The challenge was preserving not only computational results, but also the consistency and timing of the information on which subsequent autonomous decisions depend." },
         ],
       },
       {
-        heading: "Application results",
-        paragraphs: [
-          "Median application frame rate rose from 0.59 to 11.51 FPS between the original Baseline and v6. Over the same browser comparison, ray throughput increased from 897 to 5,080 rays per second, and semantic observation throughput from 659 to 3,812 observations per second.",
-          "The largest adjacent frame-rate change occurred between v4 and v5. Version 5 recorded 13.02 FPS, and the v5 and v6 run-bootstrap intervals overlap. The browser results do not resolve a whole-application benefit from v6’s display changes.",
+        heading: "What the experiments revealed",
+        blocks: [
+          { type: "paragraph", text: "We evaluated seven historical implementations across two environmental seeds and two repetitions, producing 28 primary browser experiments with 24 simulated agents." },
+          { type: "paragraph", text: "A complementary set of 105 matched-input CPU and memory cases examined controlled computational workloads." },
+          { type: "paragraph", text: "Between the original Baseline and Version 6:" },
+          { type: "measurements" },
+          { type: "paragraph", text: "In a separate matched-input experiment involving 35,938 allocated object cells, processing 96 observations and a graph summary decreased from 550.43 ms to 6.70 ms, approximately 82.1 times faster." },
+          { type: "paragraph", text: "Yet not every component-level improvement produced a corresponding application-level gain." },
+          { type: "paragraph", text: "Version 5 recorded the highest median browser frame rate at approximately 13 FPS. Although Version 6 substantially reduced selected point-cloud preparation costs, its whole-application frame-rate improvement was not statistically resolved." },
         ],
       },
       {
-        heading: "Resource trade-offs",
-        paragraphs: [
-          "In the matched object fixture, median warm processing time fell from 550.4 to 6.7 milliseconds. Retained JavaScript heap after garbage collection rose from 31.33 to 44.83 MB, approximately 43% more. The retained-heap measure includes graph structures, caches and runtime effects. It excludes native and GPU allocations.",
+        heading: "More sensing, but how much more spatial information?",
+        blocks: [
+          { type: "paragraph", text: "Relative to the original Baseline, Version 6 achieved approximately 5.67 times higher LiDAR ray throughput and 5.79 times higher semantic-observation throughput." },
+          { type: "paragraph", text: "However, net growth in world cells classified as surface or mixed increased by approximately two times." },
+          { type: "paragraph", text: "Why wasn't the increase in newly represented spatial information proportional to the increase in sensing?" },
+          { type: "paragraph", text: "Another observation may strengthen existing evidence, improve confidence or refine an already represented region without necessarily creating a new spatial cell." },
+          { type: "paragraph", text: "The experiments therefore illustrate an important distinction:" },
+          { type: "emphasis", text: "Processing more observations, representing more spatial information, and representing the environment more accurately are three different objectives." },
         ],
       },
       {
-        heading: "Limits of the comparison",
-        paragraphs: [
-          "These are workload-specific measurements from one host and one browser backend. Autonomous trajectories can diverge during browser runs, and the historical revisions include shared infrastructure changes. The study did not measure ground-truth reconstruction accuracy or physical robot performance. Longer traces still showed slowdown as spatial state accumulated.",
+        heading: "The price of reusing computation",
+        blocks: [
+          { type: "paragraph", text: "Maintaining additional derived information introduces storage and bookkeeping costs." },
+          { type: "paragraph", text: "In the matched object-processing workload, retained JavaScript heap increased from 31.33 MB to 44.83 MB, approximately 43.1%, alongside the substantial reduction in processing time." },
+          { type: "paragraph", text: "The benefit of incremental computation depends on how frequently stored results are reused, how localized changes remain, and how the workload evolves." },
+          { type: "paragraph", text: "The reported measurements are specific to the evaluated experimental configuration. They do not establish geometric reconstruction accuracy, physical robotic performance or universal scaling behaviour." },
         ],
       },
-    ],
-    sources: [
       {
-        label: "Measurement definitions and study provenance (text)",
-        url: "/media/research/optimization-notes.txt",
-      },
-      {
-        label: "Underpinning frame-rate observations (CSV)",
-        url: "/media/research/frame-rates.csv",
+        heading: "Computing with what has changed",
+        blocks: [
+          { type: "paragraph", text: "As knowledge accumulates, the cost of maintaining it need not grow in proportion to everything already known." },
+          { type: "paragraph", text: "Efficient spatial memory creates a foundation for investigating adaptive resolution, selective attention, predictive representations and increasingly sophisticated autonomous behaviour." },
+          { type: "paragraph", text: "The objective is not merely to accumulate more information about the world, but to make increasingly effective use of what has already been observed." },
+        ],
       },
     ],
   },
@@ -204,113 +151,181 @@ export const studies: Study[] = [
   {
     slug: "measurable-collective-intelligence",
     group: "research-articles",
+    title: "Toward Measurable Collective Intelligence: Engineering an Interpretable Multi-Agent Swarm Research Platform",
+    summary: "Developing the architectural and experimental foundations required to study collective behaviour, interpretable autonomy and adaptive multi-agent coordination.",
     featured: true,
-    category: "Research article",
-    date: "7 May 2026",
-    publishedAt: "2026-05-07",
-    title: "Building Measurable Collective Intelligence",
-    summary: "Why interpreting and measuring a swarm matters more than making a simulation look intelligent.",
-    originalUrl: "https://www.linkedin.com/pulse/toward-measurable-collective-intelligence-engineering-abhijeet-singh-kgbkc",
+    original: { kind: "article", href: "https://www.linkedin.com/pulse/toward-measurable-collective-intelligence-engineering-abhijeet-singh-kgbkc/", date: "2026-05-07" },
     sections: [
       {
-        heading: "From visual demonstration to experimental infrastructure",
-        paragraphs: [
-          "The original article documented a browser-based research platform with three to twenty-four simulated drones exploring synthetic terrain. It described a deliberate shift in emphasis: from visually convincing agent motion toward controlled observations of collective behavior.",
-          "The central question was whether changes in control priorities produced measurable changes in coverage, attention to areas of interest, safety and resource use. That is more useful scientifically than concluding that coordination works because an animation appears orderly.",
+        blocks: [
+          { type: "paragraph", text: "At Raven Bionics, we have been developing a browser-based autonomous swarm simulation platform where 3–24 drones collaboratively map synthetic environments using simulated LiDAR, adaptive coordination and communication constraints." },
+          { type: "paragraph", text: "In May 2026, the project crossed an important threshold." },
+          { type: "paragraph", text: "The swarm no longer just looked intelligent." },
+          { type: "paragraph", text: "It was becoming measurable, interpretable and experimentally defensible." },
         ],
       },
       {
-        heading: "Interpretable control priorities",
-        paragraphs: [
-          "The system used four high-level policy coordinates—coverage, area-of-interest detail, risk and safety, and resource efficiency—mapped through a traceable grey-box chain into agent-level behavioral parameters. The resulting approach preserves identifiable decision pressures while leaving room for adaptive and learned components.",
-          "The article also described mission presets, runtime calibration, communication constraints and structured telemetry. The purpose was to separate actual policy effects from environment-specific artifacts and visually persuasive but unmeasured claims.",
+        heading: "From visual intelligence to research infrastructure",
+        blocks: [
+          { type: "paragraph", text: "A visually impressive simulation can create the illusion of intelligence even when the underlying coordination system is unstable, poorly optimized, or unintentionally exploiting environmental biases." },
+          { type: "paragraph", text: "Our focus shifted towards building the infrastructure required to study swarm behaviour rigorously." },
+          { type: "paragraph", text: "The core architectural milestone was formalizing the swarm controller around four interpretable policy coordinates:" },
+          { type: "list", items: ["Coverage Area.","AOI Detail.","Risk / Safety.","Resource Efficiency."] },
+          { type: "paragraph", text: "These represent high-level behavioural intent for the swarm itself." },
+          { type: "paragraph", text: "Should agents maximize environmental coverage, dedicate more attention to areas of interest, prioritize communication and safe movement, or minimize resource expenditure?" },
+          { type: "paragraph", text: "The architecture translates these competing objectives into lower-level behavioural parameters while maintaining traceability." },
         ],
       },
       {
-        heading: "What this established",
-        paragraphs: [
-          "This was a research-platform and experimental-design milestone, not a demonstration of real-world drone performance or emergent specialist intelligence. Stronger claims require held-out scenarios, repeatable comparisons and clearly defined measures of task success. The complete original article provides the contemporary development record.",
+        heading: "Why a grey-box architecture?",
+        blocks: [
+          { type: "paragraph", text: "Fully scripted controllers are comparatively easy to inspect but can become brittle under changing conditions. Entirely learned policies can introduce different challenges concerning interpretability and experimental validation." },
+          { type: "paragraph", text: "Our approach occupies an intermediate space." },
+          { type: "paragraph", text: "The high-level policy remains human-readable, while lower-level mechanisms respond to changing internal and environmental conditions." },
+          { type: "paragraph", text: "The control architecture follows an inspectable sequence:" },
+          { type: "sequence", items: ["Policy Coordinates","Derived Behaviour Profile","Swarm Signals","Behaviour Weights","Derived Controls","Agent Actions","Telemetry"] },
+          { type: "paragraph", text: "This creates a foundation for studying how changes in behavioural intent propagate through an autonomous system." },
+        ],
+      },
+      {
+        heading: "Prioritizing experimental observability",
+        blocks: [
+          { type: "paragraph", text: "Optimization without observability creates fragile systems." },
+          { type: "paragraph", text: "If evaluation metrics are incomplete or poorly aligned with mission objectives, optimization can simply amplify undesirable behaviour." },
+          { type: "paragraph", text: "The key question became:" },
+          { type: "emphasis", text: "Do different policy pressures produce meaningfully different collective behaviours in stable and observable ways?" },
+          { type: "paragraph", text: "Structured telemetry allows us to examine policy changes, coverage, areas of interest, network health, trajectories and resource trade-offs." },
+          { type: "paragraph", text: "Dense point generation does not necessarily imply useful mapping. Fast exploration may overlook important regions. Greater caution or communication preservation may reduce overall efficiency." },
+          { type: "paragraph", text: "Understanding these relationships is central to studying collective behaviour." },
+        ],
+      },
+      {
+        heading: "Interpretability before specialization",
+        blocks: [
+          { type: "paragraph", text: "The platform provides mechanisms for scouting, mapping, relay preservation and verification-oriented behaviour." },
+          { type: "paragraph", text: "However, visually distinct roles are not equivalent to validated distributed specialization." },
+          { type: "paragraph", text: "Before introducing more sophisticated expert-routing and learning architectures, we want to establish measurable behavioural differentiation, interpretable coordination dynamics and meaningful experimental comparisons." },
+          { type: "paragraph", text: "The original development milestone established a foundation for these investigations, including a planned calibration sweep across four policy presets and five adaptive calibration profiles." },
+          { type: "paragraph", text: "It was a step towards a research platform whose behaviour could be systematically examined, rather than a claim of generalizable collective intelligence." },
+        ],
+      },
+      {
+        heading: "The broader direction",
+        blocks: [
+          { type: "paragraph", text: "A swarm is not simply one agent scaled outward." },
+          { type: "paragraph", text: "It introduces relationships between individual behaviour, shared knowledge, collective objectives, environmental uncertainty and finite resources." },
+          { type: "paragraph", text: "Our longer-term objective is to investigate how these relationships can support increasingly adaptive and capable autonomous systems." },
+          { type: "paragraph", text: "The original milestone moved the project from demonstrating coordinated behaviour towards developing the infrastructure required to study it scientifically." },
+          { type: "paragraph", text: "That distinction remains fundamental to our work." },
         ],
       },
     ],
-    sources: [],
   },
-  {
-    slug: "multi-agent-coordination",
-    group: "engineering-notes",
-    category: "Engineering note",
-    date: "7 May 2026",
-    publishedAt: "2026-05-07",
-    title: "From One Simulated Agent to Twenty-Four",
-    summary: "Scaling a LiDAR experiment into a coordinated swarm raised new questions about communications, shared objectives and measurable behavior.",
-    originalUrl: "https://www.linkedin.com/posts/abhijeet-singh-9aa09b190_swarmintelligence-autonomoussystems-agenticai-activity-7458051412451799040-8y2D",
-    sections: [
-      {
-        heading: "A new coordination problem",
-        paragraphs: [
-          "Extending a contained single-agent mapping experiment toward a multi-agent environment introduced range-limited communication, shared state and different operational pressures. Scouts, mapping agents, relays and revisits became useful ways of thinking about what a group needs to accomplish.",
-          "The published update described a grey-box policy organized around coverage, detail, safety and efficiency. Those priorities were intended to make behavioral differences inspectable rather than merely impressive to watch.",
-        ],
-      },
-      {
-        heading: "The research question",
-        paragraphs: [
-          "Can decentralized sensing and communication constraints still produce useful, explainable collective outcomes? Answering requires telemetry, controlled conditions and meaningful comparisons. The original post records the design motivation, not an independent validation of emergent intelligence.",
-        ],
-      },
-    ],
-    sources: [],
-  },
+
   {
     slug: "semantic-spatial-representations",
     group: "engineering-notes",
-    category: "Development update",
-    date: "14 June 2026",
-    publishedAt: "2026-06-14",
-    title: "Organizing 3D Observations into Semantic Memory",
-    summary: "A development update on scene graphs, simulated camera detections, range sensing and attention in a shared spatial research system.",
-    originalUrl: "https://www.linkedin.com/posts/abhijeet-singh-9aa09b190_experiment-4-45-weve-achieved-the-activity-7471965737797136384-Xey5",
+    title: "Spatial Memory, Semantic Representation & Selective Attention",
+    summary: "Exploring how spatial observations can be organized into internal representations that influence subsequent perception and behaviour.",
+    featured: true,
+    original: { kind: "update", href: "https://www.linkedin.com/posts/abhijeet-singh-9aa09b190_experiment-4-45-weve-achieved-the-activity-7471965737797136384-Xey5", date: "2026-06-14" },
+    figure: {
+      src: "media/research/simulator-spatial-memory-2026-11-15.png",
+      width: 1891,
+      height: 861,
+      alt: "Simulator interface showing a terrain scene and sensing overlays beside an accumulated point cloud.",
+      caption: "A later simulator capture from 15 November 2026. The scene and sensing overlays appear at left, and the accumulated point cloud appears at right.",
+    },
     sections: [
       {
-        heading: "Adding relationships to geometry",
-        paragraphs: [
-          "An earlier development update described connecting range observations with object-level context in a 3D semantic scene graph. Simulated camera detections were introduced alongside LiDAR-style range rays so the system could represent objects, their relationships and selected observations in one research environment.",
-          "The camera observations in this prototype were derived from simulator metadata, rather than from an independently evaluated vision model. That distinction matters for interpreting the current system and the next machine-learning experiments.",
+        blocks: [
+          { type: "paragraph", text: "The acquisition of information alone does not constitute an understanding of the environment." },
+          { type: "paragraph", text: "How observations are organized, associated and accessed determines their usefulness to an autonomous system." },
+          { type: "paragraph", text: "Our research platform combines simulated range sensing, adaptive spatial memory and semantic scene representation." },
+          { type: "paragraph", text: "A sparse world-space grid accumulates spatial evidence, while adaptive object-centred structures represent observations at different levels of detail. A semantic scene graph associates observations with objects and their relationships." },
+          { type: "paragraph", text: "These representations serve complementary purposes within the system." },
         ],
       },
       {
-        heading: "Perception as a measurable process",
-        paragraphs: [
-          "The update also introduced a perception and verification layer to inspect changes, diagnose behavior and record data for later analysis. The broader research direction concerns how useful internal representations can be built, revised and evaluated as environments change.",
+        heading: "Where should the system look next?",
+        blocks: [
+          { type: "paragraph", text: "An autonomous agent operates within finite sensing, computational and physical resource budgets." },
+          { type: "paragraph", text: "Allocating additional attention to one region necessarily influences what can be observed elsewhere." },
+          { type: "paragraph", text: "Our experimental architecture connects accumulated spatial evidence and contextual priorities to subsequent sensing decisions. Regions requiring further inspection or additional detail can influence where observations are directed." },
+          { type: "paragraph", text: "The internal representation therefore becomes more than an output of perception. It becomes an input to subsequent perception and behaviour." },
+          { type: "paragraph", text: "Within a multi-agent environment, the value of another observation also depends on what has already been observed by the collective system." },
+        ],
+      },
+      {
+        heading: "A continuing research direction",
+        blocks: [
+          { type: "paragraph", text: "The current simulated environment allows us to investigate these relationships using geometry-derived range observations and metadata-derived camera detections." },
+          { type: "paragraph", text: "Further research concerns how uncertainty, adaptive resolution, observational redundancy and resource allocation influence the usefulness of internal spatial representations." },
+          { type: "paragraph", text: "Ultimately, we are interested in architectures in which perception, memory and action continually inform one another." },
         ],
       },
     ],
-    sources: [],
   },
+
   {
     slug: "adversarial-environments",
     group: "perspectives",
-    category: "Research perspective",
-    date: "9 May 2026",
-    publishedAt: "2026-05-09",
-    title: "Why Autonomous Systems Need Harder Tests",
-    summary: "A case for varied, demanding environments that expose competing objectives before attempting to optimize a swarm.",
-    originalUrl: "https://www.linkedin.com/posts/abhijeet-singh-9aa09b190_starting-to-get-close-to-current-research-activity-7458899264383991808-SFfh",
+    title: "Optimizing Swarm Behaviour through Adversarial Environments",
+    summary: "Why experimental environments must sufficiently stimulate competing behavioural objectives before optimization becomes meaningful.",
+    original: { kind: "perspective", href: "https://www.linkedin.com/posts/abhijeet-singh-9aa09b190_starting-to-get-close-to-current-research-activity-7458899264383991808-SFfh", date: "2026-05-09" },
     sections: [
       {
-        heading: "Testing beyond favorable conditions",
-        paragraphs: [
-          "An optimization method is only as informative as the situations used to evaluate it. The original research update argued that benign or repetitive environments may fail to activate the range of pressures a multi-agent controller is designed to balance.",
-          "A stronger research environment should vary obstacles, objectives, resources, communication conditions and mission events to expose trade-offs between exploration, mapping quality, safety and efficiency. The published post is a motivation for richer evaluations, not evidence that the entire proposed adversarial suite has been implemented.",
-        ],
-      },
-      {
-        heading: "What would constitute good evidence?",
-        paragraphs: [
-          "Controlled scenario families, multiple random seeds, held-out tests and measures of both task performance and resource consumption would make optimization results more meaningful. A controller that excels only in one friendly simulation should not be presented as generally robust.",
+        blocks: [
+          { type: "paragraph", text: "Optimizing an autonomous swarm requires more than varying its behavioural parameters." },
+          { type: "paragraph", text: "The environment must sufficiently stimulate those parameters in the first place." },
+          { type: "paragraph", text: "If an experimental environment predominantly rewards exploration, it may reveal relatively little about how the system responds when safety, spatial detail, communication and resource expenditure become competing priorities." },
+          { type: "paragraph", text: "Optimization under such conditions examines a limited subset of the behavioural space the system can occupy." },
+          { type: "paragraph", text: "This becomes increasingly important as relationships between behavioural parameters introduce higher-dimensional trade-offs." },
+          { type: "paragraph", text: "A more demanding experimental environment can expose these relationships through changing objectives, spatial complexity, incomplete information and resource constraints." },
+          { type: "paragraph", text: "The intention is not simply to construct the most difficult environment possible." },
+          { type: "paragraph", text: "It is to construct environments that make different dimensions of autonomous behaviour experimentally observable." },
+          { type: "paragraph", text: "Before optimizing a system, we should ask whether our experimental conditions reveal enough of the behaviour we are trying to optimize." },
         ],
       },
     ],
-    sources: [],
+  },
+
+  {
+    slug: "intelligence-as-a-multi-body-system",
+    group: "perspectives",
+    title: "Intelligence as a Multi-Body System",
+    summary: "An exploratory perspective on individual and collective intelligence, and the relationship between the two.",
+    original: { kind: "perspective", href: "https://www.linkedin.com/posts/abhijeet-singh-9aa09b190_when-you-try-to-make-a-multi-body-organism-activity-7469407602817355776-456L" },
+    sections: [
+      {
+        blocks: [
+          { type: "paragraph", text: "Consider a multi-body system that must operate simultaneously as a collection of individuals and as a collective entity." },
+          { type: "paragraph", text: "How should the relationship between individual intelligence and collective intelligence be structured?" },
+          { type: "paragraph", text: "There is an interesting possibility in establishing a bidirectional relationship between the two, through which collective context can inform individual behaviour, while individual observations and actions contribute to collective understanding." },
+          { type: "paragraph", text: "A further question concerns metacognition: whether a system could develop mechanisms for assessing aspects of its own knowledge, behaviour and coordination." },
+          { type: "paragraph", text: "These are exploratory questions concerning the organization of intelligence across multiple entities, rather than claims about capabilities already demonstrated by our experimental platform." },
+        ],
+      },
+    ],
+  },
+
+  {
+    slug: "structuring-high-dimensional-latent-spaces",
+    group: "perspectives",
+    title: "Structuring High-Dimensional Latent Spaces",
+    summary: "An exploratory research question concerning the geometry of learned representations and the organization of information within high-dimensional spaces.",
+    original: { kind: "perspective", href: "https://www.linkedin.com/posts/abhijeet-singh-9aa09b190_as-we-mentioned-in-one-of-our-recent-experiments-activity-7455262931526737920-AQaN" },
+    sections: [
+      {
+        blocks: [
+          { type: "paragraph", text: "One of the questions we are interested in concerns how high-dimensional latent spaces can be structured, explored and understood." },
+          { type: "paragraph", text: "Our work on spatial intelligence and autonomous agents provides a useful conceptual starting point for thinking about the organization and navigation of complex information spaces." },
+          { type: "paragraph", text: "Could mechanisms developed for collective exploration inform how artificial systems investigate learned representations?" },
+          { type: "paragraph", text: "And what role might the geometry and topology of those representations play in the emergence of useful computational structures?" },
+          { type: "paragraph", text: "These remain open research questions." },
+          { type: "paragraph", text: "Their relevance extends beyond physical spatial environments towards the broader problem of how intelligent systems organize and operate upon internal information." },
+        ],
+      },
+    ],
   },
 ];
