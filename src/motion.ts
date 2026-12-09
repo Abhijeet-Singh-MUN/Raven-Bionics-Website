@@ -63,8 +63,9 @@ export function installMotion() {
     cinematic: boolean,
   ) {
     if (!header) return;
-    const woodland = document.documentElement.dataset.theme === "forest-parchment-woodland";
-    if (!woodland) {
+    const theme = document.documentElement.dataset.theme;
+    const cinematicHeader = theme === "forest-parchment-woodland" || theme?.startsWith("natural-");
+    if (!cinematicHeader) {
       header.style.removeProperty("--woodland-nav-alpha");
       header.style.removeProperty("--woodland-nav-visibility");
       document.documentElement.style.removeProperty("--woodland-header-height");

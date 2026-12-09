@@ -122,22 +122,26 @@ export function Layout({
       </header>
       <main id="main" tabIndex={-1}>
         {children}
-      </main>
-      <footer id="contact">
-        <div className="shell">
-          <div className="footer-head">
-            <div>
-              <Kicker>{home.contact.label}</Kicker>
-              <h2>{home.contact.title}</h2>
-            </div>
-            <div className="footer-copy editorial-copy">
-              <p>{home.contact.text}</p>
-              <a className="text-link" href={"mailto:" + company.email}>
-                {company.email}
-                <Arrow diagonal />
-              </a>
+        <section id="contact" className="contact-section" aria-labelledby="contact-heading">
+          <div className="shell">
+            <div className="footer-head">
+              <div>
+                <Kicker>{home.contact.label}</Kicker>
+                <h2 id="contact-heading">{home.contact.title}</h2>
+              </div>
+              <div className="footer-copy editorial-copy">
+                <p>{home.contact.text}</p>
+                <a className="text-link" href={"mailto:" + company.email}>
+                  {company.email}
+                  <Arrow diagonal />
+                </a>
+              </div>
             </div>
           </div>
+        </section>
+      </main>
+      <footer>
+        <div className="shell">
           <div className="footer-base">
             <Wordmark to={to} />
             <span>Independent research &amp; development</span>

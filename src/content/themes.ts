@@ -7,6 +7,16 @@ export const themeComparison = {
 
 export const themeOptions = [
   { id: "forest-parchment-woodland", label: "Forest & Parchment — Woodland" },
+  { id: "natural-unified-woodland-continuum", label: "Woodland Continuum" },
+  { id: "natural-unified-golden-woodland", label: "Golden Woodland" },
+  { id: "natural-unified-golden-woodland-evergreen", label: "Golden Woodland — Evergreen" },
+  { id: "natural-unified-golden-woodland-emerald", label: "Golden Woodland — Emerald" },
+  { id: "natural-unified-living-forest", label: "Living Forest" },
+  { id: "natural-living-woodland", label: "Living Woodland" },
+  { id: "natural-golden-canopy", label: "Golden Canopy" },
+  { id: "natural-deepwater-forest", label: "Deepwater Forest" },
+  { id: "natural-copperwood", label: "Copperwood" },
+  { id: "natural-seasonal-light", label: "Seasonal Light" },
   { id: "charcoal-ivory", label: "Charcoal & Warm Ivory" },
   { id: "obsidian-champagne", label: "Obsidian & Champagne" },
   { id: "olive-limestone", label: "Deep Olive & Limestone" },

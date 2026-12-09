@@ -368,7 +368,7 @@ button[hidden] {
 .hero-portal {
   z-index: -1;
   clip-path: circle(var(--portal, 0px) at var(--eye-x, 75%) var(--eye-y, 32%));
-  background: var(--surface-dark);
+  background: var(--hero-portal-bg, var(--surface-dark));
 }
 .hero-portal img {
   object-fit: contain;
@@ -418,7 +418,7 @@ button[hidden] {
 }
 .hero-copy .eyebrow,
 .demo .eyebrow,
-footer .eyebrow {
+.contact-section .eyebrow {
   color: var(--accent);
 }
 h1,
@@ -695,6 +695,7 @@ h2,
   margin-bottom: 12px;
 }
 .demo,
+.contact-section,
 footer {
   background: var(--dark-bg);
   color: var(--reading-bg);
@@ -791,7 +792,7 @@ footer {
   background: var(--accent);
   border-color: var(--accent);
 }
-footer {
+.contact-section {
   padding-top: var(--section);
 }
 .footer-head {
@@ -1227,6 +1228,7 @@ th small {
 .hero-stage,
 .scene,
 .demo,
+.contact-section,
 footer {
   --focus-ring: var(--accent);
 }
@@ -1416,10 +1418,219 @@ footer {
   --woodland-nav-rgb: 16, 20, 19;
   --woodland-nav-rule-rgb: 65, 81, 74;
 }
-:root[data-theme="forest-parchment-woodland"] body[data-page="home"] {
+/* Phase 1 comparisons share the forest anchor and an editorial reading palette. */
+:root[data-theme^="natural-"] {
+  --header-bg: #101e17;
+  --dark-bg: #101e17;
+  --surface-dark: #1c3326;
+  --platform-bg: #1c3326;
+  --caption-bg: #172b20;
+  --hero-portal-bg: #192523;
+  --reading-bg: #f7f2e8;
+  --alternate-bg: #f0e9db;
+  --text-primary: #202d22;
+  --text-muted: #495548;
+  --text-on-dark: #dce5d4;
+  --editorial-link: #36543a;
+  --accent: #b9d1a8;
+  --button-hover: #cde0bd;
+  --control-hover: #304c36;
+  --focus-ring: var(--editorial-link);
+  --border-light: #c9c5b5;
+  --border-dark: #4c6948;
+  --border-control: #8fa584;
+  --mark-on-dark: var(--reading-bg);
+  --figure-border-width: 1px;
+  --figure-bg: var(--platform-bg);
+  --figure-caption-bg: var(--caption-bg);
+  --figure-caption-text: var(--text-on-dark);
+  --figure-caption-padding: 12px 16px;
+  --figure-caption-gap: 0px;
+  --woodland-parchment: var(--reading-bg);
+  --woodland-linen: #f5efe4;
+  --woodland-stone: #f2ecdf;
+  --home-core-bg: #254330;
+  --home-applications-bg: #f0e9db;
+  --home-lab-bg: #f7f2e8;
+  --home-about-bg: #304c36;
+  --home-dark-rule: #657c60;
+  --home-action-ink: #202d22;
+  --woodland-nav-rgb: 16, 30, 23;
+  --woodland-nav-rule-rgb: 76, 105, 72;
+}
+:root[data-theme="natural-golden-canopy"] {
+  --home-core-bg: #f7f2e8;
+  --home-applications-bg: #61401e;
+  --home-lab-bg: #f8f1e4;
+  --home-about-bg: #eee1c9;
+  --home-dark-rule: #a7804c;
+  --accent: #d9ad65;
+  --button-hover: #e7c289;
+  --editorial-link: #784c20;
+  --border-light: #d6c6ac;
+  --border-dark: #8c6b3e;
+  --border-control: #b7975f;
+  --caption-bg: #2e2a1b;
+}
+:root[data-theme="natural-deepwater-forest"] {
+  --home-core-bg: #102f31;
+  --home-applications-bg: #eff0e5;
+  --home-lab-bg: #123639;
+  --home-about-bg: #e9e9da;
+  --home-dark-rule: #577d77;
+  --surface-dark: #123639;
+  --platform-bg: #0c2426;
+  --caption-bg: #123639;
+  --accent: #a7d3c8;
+  --button-hover: #c3e4dc;
+  --control-hover: #205052;
+  --editorial-link: #205052;
+  --border-light: #c1cec2;
+  --border-dark: #39706c;
+  --border-control: #83a9a2;
+}
+:root[data-theme="natural-copperwood"] {
+  --home-core-bg: #ede3d3;
+  --home-applications-bg: #f6f0e5;
+  --home-lab-bg: #efe6d8;
+  --home-about-bg: #59392c;
+  --home-dark-rule: #a27659;
+  --surface-dark: #59392c;
+  --platform-bg: #35231d;
+  --caption-bg: #412b22;
+  --accent: #ddb191;
+  --button-hover: #edc6a7;
+  --control-hover: #704835;
+  --editorial-link: #75452e;
+  --border-light: #d2c0ae;
+  --border-dark: #85533b;
+  --border-control: #bd8e69;
+  --text-on-dark: #eee0d5;
+}
+:root[data-theme="natural-seasonal-light"] {
+  --home-core-bg: #294533;
+  --home-applications-bg: #e9d1a0;
+  --home-lab-bg: #f5eee0;
+  --home-about-bg: #4a3027;
+  --home-dark-rule: #8f785b;
+  --surface-dark: #203a32;
+  --platform-bg: #123639;
+  --caption-bg: #1a302b;
+  --accent: #d9ad65;
+  --button-hover: #ecd0a0;
+  --control-hover: #365447;
+  --editorial-link: #704632;
+  --border-light: #cdbda6;
+  --border-dark: #82614a;
+  --border-control: #b49a78;
+  --text-on-dark: #e7e5d5;
+}
+
+/* Unified comparisons keep forest and parchment as the large surfaces. */
+:root[data-theme^="natural-unified-"] {
+  --header-bg: #0c1d17;
+  --dark-bg: #0c1d17;
+  --surface-dark: #1c3326;
+  --platform-bg: #142e23;
+  --caption-bg: #183428;
+  --text-primary: #202d22;
+  --text-muted: #465448;
+  --text-on-dark: #dfe8d8;
+  --editorial-link: #205052;
+  --accent: #b6d8c4;
+  --button-hover: #cfdfd0;
+  --control-hover: #304c36;
+  --border-light: #c8c4b2;
+  --border-dark: #4c6948;
+  --border-control: #8da98d;
+  --woodland-linen: #f5f0e6;
+  --woodland-stone: #f1eadd;
+  --woodland-nav-rgb: 12, 29, 23;
+  --woodland-nav-rule-rgb: 76, 105, 72;
+  --home-challenge-bg: var(--reading-bg);
+  --home-dark-rule: #617f64;
+  --exhibit-rule: #518479;
+  --research-title-active: #79492f;
+  --research-arrow-active: #d9ad65;
+}
+:root[data-theme="natural-unified-woodland-continuum"] {
+  --home-core-bg: #f4ede2;
+  --home-applications-bg: #1c3326;
+  --home-lab-bg: #f3ebde;
+  --home-about-bg: #203b2b;
+  --home-contact-bg: #eee6d7;
+}
+:root:is([data-theme="natural-unified-golden-woodland"], [data-theme^="natural-unified-golden-woodland-"]) {
+  --home-core-bg: #f4ebdd;
+  --home-applications-bg: #193325;
+  --home-lab-bg: #f1e8d6;
+  --home-about-bg: #1c3326;
+  --home-contact-bg: #f0e5d2;
+  --editorial-link: #745125;
+  --accent: #d9ad65;
+  --button-hover: #ead2a2;
+  --exhibit-rule: #a37a55;
+  --research-title-active: #77501d;
+}
+:root[data-theme="natural-unified-living-forest"] {
+  --home-challenge-bg: #f5f0e7;
+  --platform-bg: #10271e;
+  --home-core-bg: #f2eee5;
+  --home-applications-bg: #183428;
+  --home-lab-bg: #f1ecdf;
+  --home-about-bg: #1c3326;
+  --home-contact-bg: #efe6d7;
+  --home-contact-accent: #704631;
+  --editorial-link: #704631;
+  --button-hover: #b1d9d1;
+  --exhibit-rule: #a37a55;
+  --research-title-active: #205052;
+  --research-arrow-active: #a8d1c7;
+}
+
+/* The two Golden Woodland comparisons share all foregrounds and supporting surfaces. */
+:root[data-theme^="natural-unified-golden-woodland-"] {
+  --text-on-dark: #e0dcd1;
+  --secondary-on-forest: #c9c9bb;
+  --figure-caption-text: var(--secondary-on-forest);
+  --home-brand-footer-rule: #bf873c;
+}
+:root[data-theme="natural-unified-golden-woodland-evergreen"] {
+  --home-platform-bg: #10271e;
+  --home-applications-bg: #153427;
+  --home-about-bg: #1b3d2d;
+  --home-brand-footer-bg: #224634;
+}
+:root[data-theme="natural-unified-golden-woodland-emerald"] {
+  --home-platform-bg: #0d281d;
+  --home-applications-bg: #103526;
+  --home-about-bg: #17402e;
+  --home-brand-footer-bg: #1c4835;
+}
+:root[data-theme^="natural-unified-golden-woodland-"] .hero-stage {
+  /* Keep the reference hero copy and photograph as they appear in Golden Woodland. */
+  --text-on-dark: #dfe8d8;
+}
+:root[data-theme^="natural-unified-golden-woodland-"] :is(.scene figcaption, .demo-frame figcaption, .architecture-flow figcaption span, .footer-base) {
+  color: var(--secondary-on-forest);
+}
+
+:root[data-theme^="natural-"] .demo {
+  background: var(--home-platform-bg, var(--platform-bg));
+}
+:root[data-theme^="natural-"] .section-light .text-link:hover {
+  color: var(--text-primary);
+  opacity: 1;
+}
+:root[data-theme^="natural-"] :is(.demo, .contact-section) .text-link:hover {
+  color: var(--button-hover);
+  opacity: 1;
+}
+
+:root:is([data-theme="forest-parchment-woodland"], [data-theme^="natural-"]) body[data-page="home"] {
   background: var(--hero-base);
 }
-:root[data-theme="forest-parchment-woodland"] body[data-page="home"] .masthead {
+:root:is([data-theme="forest-parchment-woodland"], [data-theme^="natural-"]) body[data-page="home"] .masthead {
   position: sticky;
   top: 0;
   background-color: rgba(var(--woodland-nav-rgb), var(--woodland-nav-alpha, 1));
@@ -1428,13 +1639,13 @@ footer {
   /* Opacity and background follow the same scroll frame as the hero. */
   transition: none;
 }
-:root[data-theme="forest-parchment-woodland"] body[data-page="home"] .masthead[inert] {
+:root:is([data-theme="forest-parchment-woodland"], [data-theme^="natural-"]) body[data-page="home"] .masthead[inert] {
   pointer-events: none;
 }
-:root[data-theme="forest-parchment-woodland"] body[data-page="home"] .masthead[data-cinematic-hidden] {
+:root:is([data-theme="forest-parchment-woodland"], [data-theme^="natural-"]) body[data-page="home"] .masthead[data-cinematic-hidden] {
   visibility: hidden;
 }
-:root[data-theme="forest-parchment-woodland"] body[data-page="home"] .masthead:has(.menu-toggle[aria-expanded="true"]) {
+:root:is([data-theme="forest-parchment-woodland"], [data-theme^="natural-"]) body[data-page="home"] .masthead:has(.menu-toggle[aria-expanded="true"]) {
   background-color: var(--header-bg);
   border-bottom-color: var(--border-dark);
 }
@@ -1451,7 +1662,100 @@ footer {
 :root[data-theme="forest-parchment-woodland"] .editorial-flow > .section-light {
   background: transparent;
 }
-:root[data-theme="forest-parchment-woodland"] body:is([data-page="research"], [data-page="technology"]) main {
+/* Solid homepage surfaces use independent roles so each composition can set its own rhythm. */
+:root[data-theme^="natural-"] .editorial-flow > .section-light {
+  background: var(--home-section-bg, var(--reading-bg));
+  color: var(--text-primary);
+}
+:root[data-theme^="natural-"] .editorial-flow > #technology {
+  --home-section-bg: var(--home-core-bg);
+}
+:root[data-theme^="natural-"] .editorial-flow > #collaboration {
+  --home-section-bg: var(--home-applications-bg);
+}
+:root[data-theme^="natural-"] .editorial-flow > #from-the-lab {
+  --home-section-bg: var(--home-lab-bg);
+}
+:root[data-theme^="natural-"] .editorial-flow > #about {
+  --home-section-bg: var(--home-about-bg);
+}
+:root[data-theme^="natural-"] .editorial-flow > .section-light .eyebrow {
+  color: var(--home-eyebrow, var(--text-muted));
+}
+
+/* The dark roles invert the ink, links, rules and keyboard focus together. */
+:root[data-theme="natural-living-woodland"] .editorial-flow > :is(#technology, #about),
+:root[data-theme="natural-golden-canopy"] .editorial-flow > #collaboration,
+:root[data-theme="natural-deepwater-forest"] .editorial-flow > :is(#technology, #from-the-lab),
+:root[data-theme="natural-copperwood"] .editorial-flow > #about,
+:root[data-theme="natural-seasonal-light"] .editorial-flow > :is(#technology, #about),
+:root[data-theme^="natural-unified-"] .editorial-flow > :is(#collaboration, #about) {
+  --text-primary: var(--reading-bg);
+  --text-muted: var(--text-on-dark);
+  --editorial-link: var(--accent);
+  --home-eyebrow: var(--accent);
+  --border-light: var(--home-dark-rule);
+  --focus-ring: var(--accent);
+}
+:root[data-theme="natural-golden-canopy"] .editorial-flow > #collaboration {
+  --accent: #e7bd81;
+  --text-on-dark: #f0e0c5;
+}
+:root[data-theme="natural-seasonal-light"] .editorial-flow > #collaboration {
+  --border-light: #ad8f58;
+}
+:root[data-theme^="natural-"] #from-the-lab .study-row:is(:hover, :focus-visible) .round-arrow {
+  color: var(--home-action-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+
+:root[data-theme^="natural-unified-"] .editorial-flow > #perception {
+  --home-section-bg: var(--home-challenge-bg);
+}
+:root[data-theme^="natural-unified-"] .editorial-flow > #collaboration,
+:root[data-theme="natural-unified-woodland-continuum"] .editorial-flow > #about {
+  --accent: #d9ad65;
+}
+:root[data-theme^="natural-unified-"] body[data-page="home"] .contact-section {
+  background: var(--home-contact-bg);
+  color: var(--text-primary);
+  --text-on-dark: var(--text-muted);
+  --accent: var(--home-contact-accent, #77501d);
+  --button-hover: var(--text-primary);
+}
+:root[data-theme^="natural-unified-"] body[data-page="home"] footer {
+  background-color: var(--home-brand-footer-bg, var(--dark-bg));
+  --accent: #d9ad65;
+  --border-dark: var(--home-brand-footer-rule, #705d40);
+}
+:root[data-theme^="natural-unified-"] body[data-page="home"] .footer-base a[href="#main"] {
+  color: var(--accent);
+}
+:root[data-theme^="natural-unified-"] body[data-page="home"] .footer-base a[href="#main"]:hover {
+  color: var(--reading-bg);
+}
+
+:root[data-theme^="natural-unified-"] .scene-controls button[aria-pressed="true"] {
+  color: var(--home-action-ink);
+}
+:root[data-theme^="natural-unified-"] :is(.demo-frame, .article-figure, .demo-frame figcaption) {
+  border-color: var(--exhibit-rule);
+}
+:root[data-theme^="natural-unified-"] .architecture-flow {
+  background: #123639;
+}
+:root[data-theme^="natural-unified-"] .study-row:is(:hover, :focus-visible) h3 {
+  color: var(--research-title-active);
+}
+:root[data-theme^="natural-unified-"] :is(#from-the-lab, .archive) .study-row:is(:hover, :focus-visible) .round-arrow {
+  color: var(--home-action-ink);
+  background: var(--research-arrow-active);
+  border-color: var(--research-arrow-active);
+}
+
+:root:is([data-theme="forest-parchment-woodland"], [data-theme^="natural-"]) body:is([data-page="research"], [data-page="technology"]) main {
   background: linear-gradient(
     180deg,
     var(--woodland-parchment) 0%,
@@ -1459,16 +1763,16 @@ footer {
     var(--woodland-stone) 100%
   );
 }
-:root[data-theme="forest-parchment-woodland"] body:is([data-page="research"], [data-page="technology"]) main > .section-light {
+:root:is([data-theme="forest-parchment-woodland"], [data-theme^="natural-"]) body:is([data-page="research"], [data-page="technology"]) main > .section-light {
   background: transparent;
 }
 @media (prefers-reduced-motion: reduce) {
-  :root[data-theme="forest-parchment-woodland"] body[data-page="home"] .masthead {
+  :root:is([data-theme="forest-parchment-woodland"], [data-theme^="natural-"]) body[data-page="home"] .masthead {
     transition: none;
   }
 }
 
-:root[data-theme="forest-parchment-woodland"] body[data-page="home"] :is(main section[id], footer) {
+:root:is([data-theme="forest-parchment-woodland"], [data-theme^="natural-"]) body[data-page="home"] :is(main section[id], footer) {
   scroll-margin-top: var(--woodland-header-height, 5rem);
 }
 
@@ -1669,7 +1973,7 @@ footer {
 .technology-section .demo-frame {
   margin-top: clamp(24px, 4vw, 46px);
   border-color: var(--border-light);
-  background: var(--dark-bg);
+  background: var(--platform-bg, var(--dark-bg));
   --focus-ring: var(--accent);
 }
 .technology-section .demo-frame a:focus-visible {

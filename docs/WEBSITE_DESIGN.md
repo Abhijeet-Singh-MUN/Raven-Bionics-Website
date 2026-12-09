@@ -299,3 +299,67 @@ The homepage moves from identity and challenge to the simulator platform, core t
 The homepage presents the founder-supplied simulator capture in the dark exhibit near the start. Short capability and application descriptions use full-width grids. Section links sit at the lower right on wide screens and align to the reading edge on mobile. Discover the Platform, Explore Our Technology and Explore Applications open relevant anchors on the Technology page. The homepage and archive retain the From the Lab return destination.
 
 The Technology page pairs the capture with an observation-to-action diagram and concrete engineering details. It links to the spatial-memory experiment and matched-workload study. Methods, measurements and references remain on their article routes. The [asset manifest](ASSET_MANIFEST.md) records the outstanding media needs.
+
+## Naturalistic brand colour exploration
+
+Phase 1 compares full-scroll colour compositions on the current layouts. Forest and parchment anchor the experience. Amber lends warmth and energy, petrol gives technical material depth, and copperwood adds a grounded warmth. Restraint comes from where those colours recur and how much space they occupy. The palettes aim to support curiosity in the opening, confidence in the platform and evidence, and trust during reading. Each composition can draw on as many of the families as it needs.
+
+The first comparison used transparent sections over one parchment gradient, which made the editorial part of the five presets too similar. The experimental presets now assign solid surfaces to the challenge, platform, Core Technology, Applications & Opportunities, From the Lab and About. Text, links, eyebrow rules, dividers and focus indicators adapt to the section surface. The Technology page, archive and articles use a short, light parchment progression. The original Forest & Parchment — Woodland remains the default and keeps its existing gradient.
+
+| Preset | Development Platform | Core Technology | Applications | From the Lab | About |
+| --- | --- | --- | --- | --- | --- |
+| Living Woodland | `#1C3326` forest | `#254330` fern | `#F0E9DB` parchment | `#F7F2E8` ivory | `#304C36` woodland green |
+| Golden Canopy | `#1C3326` forest | `#F7F2E8` ivory | `#61401E` dark amber | `#F8F1E4` warm ivory | `#EEE1C9` honey parchment |
+| Deepwater Forest | `#0C2426` deep petrol | `#102F31` petrol | `#EFF0E5` sage parchment | `#123639` petrol | `#E9E9DA` soft limestone |
+| Copperwood | `#35231D` dark wood | `#EDE3D3` warm parchment | `#F6F0E5` ivory | `#EFE6D8` warm linen | `#59392C` copperwood |
+| Seasonal Light | `#123639` petrol | `#294533` evergreen | `#E9D1A0` pale amber | `#F5EEE0` parchment | `#4A3027` copperwood |
+
+All five enter the editorial flow on `#F7F2E8` and return to `#101E17` in the footer. Living Woodland keeps an extended forest passage around the platform before opening into parchment. Golden Canopy puts its strongest amber in the applications section and carries a softer amber into About. Deepwater Forest brings petrol back at From the Lab so the technical showcase and its evidence share a colour family. Copperwood keeps the editorial middle light and returns to a richer wood tone in About. Seasonal Light uses petrol around the platform, amber around applications and copperwood around About, with forest appearing at the opening, Core Technology and the footer. Figure frames and interaction accents repeat those colours at smaller scales.
+
+Typography, geometry, photographic assets, scientific figures and cinematic timing carry through all presets. Recomposed layouts and feathered seams belong to a later comparison.
+
+## Unified Living Woodland brand system
+
+The comparison established a preference for rich, moderately dark living greens and light parchment, ivory and oak. The amber-on-green collaboration treatment in Seasonal Light is a positive reference. The dark amber Applications surface in Golden Canopy felt harsh, and Seasonal Light changed background families too frequently. The research title colour changes were worth carrying forward. Slate, grey and blue-led compositions had less appeal.
+
+The new presets give the large surfaces to forest and parchment. Amber marks calls to action, links and selected states. Copperwood warms exhibit rules and reading details. Deep petrol is concentrated in technical diagrams and research interaction states. These are shared roles across the three new presets, with room for each composition to emphasize a different one. The parchment steps cover a narrower tonal range than Original Woodland. Homepage sections use solid backgrounds.
+
+### Initial composition (superseded)
+
+| Preset | Challenge | Development Platform | Core Technology | Applications | From the Lab | About | Footer |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Woodland Continuum | `#F7F2E8` | `#142E23` | `#1C3326` | `#244330` | `#F5EFE4` | `#EEE6D7` | `#0C1D17` |
+| Golden Woodland | `#F7F2E8` | `#142E23` | `#193325` | `#1C3326` | `#183126` | `#F0E9DB` | `#0C1D17` |
+| Living Forest | `#142E23` | `#10271E` | `#F7F2E8` | `#F0E9DB` | `#183428` | `#1C3326` | `#0C1D17` |
+
+- **Woodland Continuum** keeps the platform, core and applications in an uninterrupted forest run. Amber appears in Applications. The Lab and About step gently from ivory to light oak, and copperwood `#79492F` appears on active research titles.
+- **Golden Woodland** carries forest through From the Lab. Amber `#D9AD65` marks actions and brighter amber `#E7B66B` marks active research titles on green. About provides the final parchment interval before the forest footer.
+- **Living Forest** keeps the challenge and platform in forest. Core and Applications form one parchment interval, and the research, About and footer form the return to forest. Amber appears in small labels, copperwood in links and exhibit rules, and mineral petrol `#A8D1C7` on active research titles.
+
+Research titles and arrows respond to pointer hover and keyboard focus. On the forest research surfaces, a coloured rim and a slightly lighter forest fill keep the arrow legible throughout the interaction. On light archive pages the title colours use deeper versions of the same family. Technical diagrams use `#123639` in all three previews. All previous presets and the original Woodland default remain available. Geometry, typography, motion and media stay fixed during this colour comparison.
+
+### Alternating forest and parchment (prior comparison)
+
+Evaluation found that consecutive sections in the same family merged into long stretches. The three unified presets now alternate solid Forest and Parchment surfaces from the challenge through Work with Us. The cinematic opening remains its own photographic environment. Each returning forest tone stays deep, and the parchment steps move gently from ivory towards light oak. Earlier theme presets remain available. The initial unified composition is recorded above for comparison.
+
+| Preset | Challenge | Development Platform | Core Technology | Applications | From the Lab | About | Work with Us |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Woodland Continuum | Parchment `#F7F2E8` | Forest `#142E23` | Parchment `#F4EDE2` | Forest `#1C3326` | Parchment `#F3EBDE` | Forest `#203B2B` | Parchment `#EEE6D7` |
+| Golden Woodland | Forest `#142E23` | Parchment `#F7F2E8` | Forest `#193325` | Parchment `#F4EBDD` | Forest `#183126` | Parchment `#F0E5D2` | Forest `#0C1D17` |
+| Living Forest | Forest `#10271E` | Parchment `#F2EEE5` | Forest `#183428` | Parchment `#F2EBDF` | Forest `#1C3326` | Parchment `#EFE6D7` | Forest `#0C1D17` |
+
+Woodland Continuum puts amber on forest in Applications and About, then finishes on light oak with dark amber contact links. Golden Woodland uses warmer parchment and carries amber into the forest collaboration footer. Living Forest uses quieter parchment and brings amber forward in its forest footer. In both latter presets the screenshot caption and exhibit frame stay dark inside the light platform section.
+
+Copperwood, amber and mineral petrol remain the active research title colours in Woodland Continuum, Golden Woodland and Living Forest respectively. Their hover and keyboard-focus treatments carry through. The alternate footer colouring is scoped to the homepage, and nested pages retain their previous reading and contact surfaces.
+
+### Option C — separate Collaboration and brand footer
+
+All three refined presets use the same alternation. The cinematic opening retains its dark photographic treatment. Section 2, the Challenge, is light. The platform, Applications and About use forest, with light Core Technology, From the Lab and Collaboration between them. The brand footer follows the eight content sections as a compact deep-forest row with an amber divider and Back to top link.
+
+| Preset | Challenge | Development Platform | Core Technology | Applications | From the Lab | About | Collaboration | Brand footer |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Woodland Continuum | `#F7F2E8` | `#142E23` | `#F4EDE2` | `#1C3326` | `#F3EBDE` | `#203B2B` | `#EEE6D7` | `#0C1D17` |
+| Golden Woodland | `#F7F2E8` | `#142E23` | `#F4EBDD` | `#193325` | `#F1E8D6` | `#1C3326` | `#F0E5D2` | `#0C1D17` |
+| Living Forest | `#F5F0E7` | `#10271E` | `#F2EEE5` | `#183428` | `#F1ECDF` | `#1C3326` | `#EFE6D7` | `#0C1D17` |
+
+Forest surfaces become subtly fuller through Applications and About. The returning light surfaces move towards oak, with a warmer progression in Golden Woodland and a cooler one in Living Forest. Research titles use copperwood, deep amber and deep petrol on hover and keyboard focus against the light Lab surfaces. The inquiry copy, mail link and existing `#contact` destination belong to Collaboration. Earlier presets and nested pages retain their joined dark appearance across the contact and brand areas.
