@@ -303,6 +303,7 @@ export function installMotion() {
   sizeObserver.observe(scene);
   if (header) sizeObserver.observe(header);
   window.addEventListener("raven-theme-change", measure);
+  if (import.meta.env.DEV) window.addEventListener("raven-layout-change", measure);
   image.addEventListener("load", measure);
   window.addEventListener("resize", measure, { passive: true });
   measure();

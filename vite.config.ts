@@ -5,8 +5,9 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { renderPage, routes } from "./src/render";
 
 const project = dirname(fileURLToPath(import.meta.url));
-const pages = resolve(project, ".pages");
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command, isPreview }) => {
+  const designPreview = command === "serve" && !isPreview;
+  const pages = resolve(project, designPreview ? ".pages/dev" : ".pages");
   const env = loadEnv(mode, project, "");
   const origin =
     env.SITE_URL ||
@@ -18,7 +19,7 @@ export default defineConfig(({ mode }) => {
   const input = routes.map((route) => {
     const file = resolve(pages, route, "index.html");
     mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, renderPage(route, siteUrl));
+    writeFileSync(file, renderPage(route, siteUrl, designPreview));
     return file;
   });
   const robots =

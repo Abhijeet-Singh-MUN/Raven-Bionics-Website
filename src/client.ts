@@ -37,3 +37,7 @@ if (toggle && nav) {
   matchMedia("(max-width: 700px), (max-width: 1000px) and (max-height: 600px)").addEventListener("change", close);
 }
 installMotion();
+
+if (import.meta.env.DEV && document.querySelector("[data-design-preview]")) {
+  void import("./design-preview").then(({ installDesignPreview }) => installDesignPreview());
+}
