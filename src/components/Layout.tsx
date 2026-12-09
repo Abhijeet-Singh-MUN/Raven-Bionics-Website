@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { company, home, navigation } from "../content/site";
-import { themeComparison, themeOptions } from "../content/themes";
 
 export function urlFrom(route: string) {
   const depth = route.split("/").filter(Boolean).length;
@@ -47,7 +46,7 @@ export function Layout({
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <header className={"masthead" + (themeComparison.enabled ? " theme-comparison" : "")}>
+      <header className="masthead">
         <div className="shell mast-inner">
           <Wordmark to={to} />
           <button
@@ -83,40 +82,6 @@ export function Layout({
                 {item.label === "Contact" && <Arrow diagonal />}
               </a>
             ))}
-            {themeComparison.enabled && (
-              <div className="theme-control" hidden>
-                <button
-                  id="theme-trigger"
-                  className="theme-trigger"
-                  type="button"
-                  aria-haspopup="menu"
-                  aria-expanded="false"
-                  aria-controls="theme-menu"
-                >
-                  Theme
-                </button>
-                <div id="theme-menu" className="theme-menu" role="menu" aria-label="Color theme" hidden>
-                  {themeOptions.map((theme) => (
-                    <button
-                      key={theme.id}
-                      type="button"
-                      className="theme-choice"
-                      role="menuitemradio"
-                      aria-checked={theme.id === themeComparison.defaultTheme}
-                      aria-label={theme.label + (theme.id === themeComparison.defaultTheme ? ", recommended default" : "")}
-                      data-theme-choice={theme.id}
-                      data-preferred={theme.id === themeComparison.defaultTheme ? "true" : undefined}
-                      tabIndex={-1}
-                    >
-                      <span>{theme.label}</span>
-                      <svg className="theme-check" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <path d="m5 12 4 4L19 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
           </nav>
         </div>
       </header>

@@ -3,7 +3,6 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
-import { runInNewContext } from "node:vm";
 
 const dist = fileURLToPath(new URL("../dist/", import.meta.url));
 function descendants(dir) {
@@ -113,13 +112,7 @@ test("case-study endpoints match medians of the four published records per versi
     assert.ok(page.includes("<td>" + endpoint + "</td>"));
 });
 
-test("obsolete query previews are removed and favicon preserves approved paths", () => {
-  for (const file of files.filter((file) => /\.(js|css)$/.test(file))) {
-    assert.ok(
-      !/previewTheme|data-preview-theme/.test(readFileSync(file, "utf8")),
-      "Development theme code leaked into " + file,
-    );
-  }
+test("favicon preserves approved paths", () => {
   const identity = join(dist, "media/identity");
   const master = readFileSync(join(identity, "perched-raven.svg"), "utf8");
   const favicon = readFileSync(join(identity, "favicon.svg"), "utf8");
@@ -128,33 +121,17 @@ test("obsolete query previews are removed and favicon preserves approved paths",
   assert.deepEqual(paths(favicon), paths(master));
 });
 
-test("theme restoration validates stored choices before page styling", () => {
-  const html = readFileSync(join(dist, "index.html"), "utf8");
-  const script = html.match(/<script id="theme-bootstrap">([\s\S]*?)<\/script>/)?.[1];
-  // Disabling the comparison flag removes the control and bootstrap entirely.
-  if (!script) {
-    assert.ok(!html.includes('id="theme-trigger"'));
-    assert.ok(!html.includes('data-theme='));
-    return;
+test("Golden Woodland and the approved homepage graphics ship without comparison code", () => {
+  const artifacts = files.filter((file) => /\.(html|js|css)$/.test(file));
+  for (const file of artifacts) {
+    const text = readFileSync(file, "utf8");
+    assert.doesNotMatch(text, /raven-bionics\.theme|theme-bootstrap|theme-trigger|theme-choice|data-theme=|data-design-|design-preview|previewTheme|--seam-/, file);
   }
-  assert.ok(html.indexOf('id="theme-bootstrap"') < html.indexOf('rel="stylesheet"'));
-  const options = [...html.matchAll(/data-theme-choice="([^"]+)"/g)].map((match) => match[1]);
-  assert.equal(new Set(options).size, options.length);
-  assert.ok(options.length > 0);
-  const defaultTheme = html.match(/<html[^>]*data-theme="([^"]+)"/)?.[1];
-  assert.ok(options.includes(defaultTheme));
-  for (const saved of [...options, null, "obsolete-theme", "<script>"]) {
-    const root = { dataset: { theme: defaultTheme } };
-    runInNewContext(script, {
-      document: { documentElement: root },
-      localStorage: { getItem: () => saved },
-    });
-    assert.equal(root.dataset.theme, options.includes(saved) ? saved : defaultTheme);
+  for (const page of pages) {
+    const html = readFileSync(page, "utf8");
+    assert.ok(html.includes('name="theme-color" content="#0c1d17"'), page);
   }
-  const root = { dataset: { theme: defaultTheme } };
-  runInNewContext(script, {
-    document: { documentElement: root },
-    localStorage: { getItem: () => { throw new Error("Storage blocked"); } },
-  });
-  assert.equal(root.dataset.theme, defaultTheme);
+  const home = readFileSync(join(dist, "index.html"), "utf8");
+  assert.equal((home.match(/class="application-icon"/g) ?? []).length, 3);
+  assert.match(home, /<figure class="core-concept">.*?<figcaption>Conceptual grouping<\/figcaption>/);
 });

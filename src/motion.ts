@@ -63,18 +63,6 @@ export function installMotion() {
     cinematic: boolean,
   ) {
     if (!header) return;
-    const theme = document.documentElement.dataset.theme;
-    const cinematicHeader = theme === "forest-parchment-woodland" || theme?.startsWith("natural-");
-    if (!cinematicHeader) {
-      header.style.removeProperty("--woodland-nav-alpha");
-      header.style.removeProperty("--woodland-nav-visibility");
-      document.documentElement.style.removeProperty("--woodland-header-height");
-      header.inert = false;
-      header.removeAttribute("aria-hidden");
-      header.removeAttribute("data-cinematic-hidden");
-      return;
-    }
-
     const menu = header.querySelector<HTMLButtonElement>(".menu-toggle");
     if (menu?.getAttribute("aria-expanded") !== "true") {
       document.documentElement.style.setProperty(
@@ -302,8 +290,6 @@ export function installMotion() {
   const sizeObserver = new ResizeObserver(measure);
   sizeObserver.observe(scene);
   if (header) sizeObserver.observe(header);
-  window.addEventListener("raven-theme-change", measure);
-  if (import.meta.env.DEV) window.addEventListener("raven-layout-change", measure);
   image.addEventListener("load", measure);
   window.addEventListener("resize", measure, { passive: true });
   measure();

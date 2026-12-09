@@ -27,7 +27,7 @@ const opportunityDrawing = [
 
 export function ApplicationIcon({ index }: { index: number }) {
   return (
-    <span className="design-graphic application-icon" aria-hidden="true" hidden>
+    <span className="application-icon" aria-hidden="true">
       <svg viewBox="0 0 64 64" width="64" height="64">
         {opportunityDrawing[index]}
       </svg>
@@ -37,7 +37,7 @@ export function ApplicationIcon({ index }: { index: number }) {
 
 export function CoreConcept() {
   return (
-    <figure className="design-graphic core-concept" hidden>
+    <figure className="core-concept">
       <svg viewBox="0 0 180 150" width="180" height="150" aria-hidden="true">
         <path className="support" d="M20 20h17l21 23m102-23h-17l-21 23M20 130h17l21-23m102 23h-17l-21-23" />
         <rect x="58" y="43" width="64" height="64" />

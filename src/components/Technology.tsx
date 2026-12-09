@@ -1,94 +1,93 @@
 import { technology } from "../content/technology";
+import { ApplicationIcon } from "./HomeGraphics";
 import { Arrow, Kicker, type LinkTo } from "./Layout";
 import { PlatformMedia } from "./PlatformMedia";
+import { ArchitectureDiagram, CapabilityIcon } from "./TechnologyGraphics";
 
-const loop = [
-  { title: "Environment", text: "Configurable scenes and simulated poses" },
-  { title: "Simulated sensing", text: "Range raycasts and metadata-derived camera observations" },
-  { title: "Spatial memory", text: "World grid, adaptive object trees and semantic graph" },
-  { title: "Decisions", text: "Attention, role allocation and policy parameters" },
-  { title: "Actions", text: "Motion and sensor choices shape the next observations" },
+const sections = [
+  { id: "platform", label: "Development Platform" },
+  { id: "architecture", label: "System Architecture" },
+  { id: "capabilities", label: "Core Capabilities" },
+  { id: "experimentation-and-data", label: "Experimental Infrastructure & Data" },
+  { id: "applications", label: "Practical Applications" },
+  { id: "predictive-intelligence", label: "Future Development" },
 ];
 
-function ArchitectureDiagram() {
-  return (
-    <figure className="architecture-flow">
-      <ol aria-label="Observation-to-action feedback loop">
-        {loop.map(({ title, text }) => (
-          <li key={title}>
-            <strong>{title}</strong>
-            <span>{text}</span>
-          </li>
-        ))}
-      </ol>
-      <p className="architecture-return">
-        <span aria-hidden="true">↶</span> Each action changes the next observations.
-      </p>
-      <figcaption>
-        <strong>Evaluation and recording</strong>
-        <span>Telemetry can capture observations, state, actions and outcomes across the loop.</span>
-      </figcaption>
-    </figure>
-  );
-}
+const recordedInformation = ["Observations", "Internal State", "Actions", "Outcomes"];
 
 export function Technology({ to }: { to: LinkTo }) {
   return (
-    <div className="section-light technology-page pad-section">
-      <div className="shell">
-        <header className="technology-intro">
+    <div className="technology-page">
+      <header className="technology-intro">
+        <div className="shell">
           <Kicker>Technology</Kicker>
           <h1>{technology.title}</h1>
           <p>{technology.intro}</p>
-        </header>
+          <nav className="technology-index" aria-label="On this page">
+            {sections.map(({ id, label }) => (
+              <a key={id} href={"#" + id}>{label} <span aria-hidden="true">↓</span></a>
+            ))}
+          </nav>
+        </div>
+      </header>
 
-        <section className="technology-section" id="platform" aria-labelledby="platform-heading">
-          <div className="section-intro editorial-intro">
-            <h2 id="platform-heading">Autonomous Systems Research Platform</h2>
-            <p>{technology.platform}</p>
-          </div>
+      <section className="technology-section technology-dark" id="platform" aria-labelledby="platform-heading">
+        <div className="shell">
+          <h2 id="platform-heading">Autonomous Systems Research Platform</h2>
+          <p className="technology-lead">{technology.platform}</p>
           <PlatformMedia to={to} />
           <div className="section-links">
             <a className="text-link" href={to("research/adaptive-3d-reconstruction/")}>
               See the spatial memory experiment <Arrow />
             </a>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="technology-section" id="architecture" aria-labelledby="architecture-heading">
+      <section className="technology-section" id="architecture" aria-labelledby="architecture-heading">
+        <div className="shell">
           <h2 id="architecture-heading">From Observation to Action</h2>
           <ArchitectureDiagram />
-        </section>
+        </div>
+      </section>
 
-        <section className="technology-section" id="capabilities" aria-labelledby="capabilities-heading">
+      <section className="technology-section technology-dark" id="capabilities" aria-labelledby="capabilities-heading">
+        <div className="shell">
           <h2 id="capabilities-heading">Core Capabilities</h2>
-          <div className="focus-grid editorial-grid opportunity-grid">
+          <div className="technology-triad">
             {technology.capabilities.map(({ id, title, text }) => (
               <div id={id} key={id}>
+                <CapabilityIcon capability={id} />
                 <h3>{title}</h3>
                 <p>{text}</p>
               </div>
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="technology-section" id="experimentation-and-data" aria-labelledby="data-heading">
-          <div className="section-intro editorial-intro" id="computational-engineering">
-            <h2 id="data-heading">Experimental Infrastructure &amp; Data</h2>
-            <p>{technology.data}</p>
-          </div>
+      <section className="technology-section" id="experimentation-and-data" aria-labelledby="data-heading">
+        <div className="shell" id="computational-engineering">
+          <h2 id="data-heading">Experimental Infrastructure &amp; Data</h2>
+          <p className="technology-lead">{technology.data}</p>
+          <ul className="record-types" aria-label="Types of recorded experimental information">
+            {recordedInformation.map((type) => <li key={type}>{type}</li>)}
+          </ul>
           <div className="section-links">
             <a className="text-link" href={to("research/incremental-computation/")}>
               See the comparative computing study <Arrow />
             </a>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="technology-section" id="applications" aria-labelledby="applications-heading">
+      <section className="technology-section technology-dark" id="applications" aria-labelledby="applications-heading">
+        <div className="shell">
           <h2 id="applications-heading">Practical Applications</h2>
-          <div className="focus-grid editorial-grid opportunity-grid">
-            {technology.applications.map(({ title, text }) => (
+          <div className="technology-triad">
+            {technology.applications.map(({ title, text }, index) => (
               <div key={title}>
+                <ApplicationIcon index={index} />
                 <h3>{title}</h3>
                 <p>{text}</p>
               </div>
@@ -97,15 +96,19 @@ export function Technology({ to }: { to: LinkTo }) {
           <div className="section-links">
             <a className="text-link" href={to("#contact")}>Discuss a Collaboration <Arrow /></a>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="technology-section" id="predictive-intelligence" aria-labelledby="future-heading">
-          <div className="section-intro editorial-intro">
-            <h2 id="future-heading">Future Development</h2>
-            <p>{technology.future}</p>
+      <section className="technology-section" id="predictive-intelligence" aria-labelledby="future-heading">
+        <div className="shell">
+          <h2 id="future-heading">Future Development</h2>
+          <p className="technology-lead">{technology.future}</p>
+          <div className="section-links">
+            <a className="text-link" href={to("research/")}>Explore the research archive <Arrow /></a>
+            <a className="text-link" href={to("#contact")}>Discuss a Collaboration <Arrow /></a>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </div>
   );
 }

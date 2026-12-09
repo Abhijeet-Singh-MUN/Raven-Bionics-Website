@@ -1,7 +1,7 @@
 import "./styles.css";
+import "./home.css";
+import "./secondary.css";
 import { installMotion } from "./motion";
-import { installThemeSelector } from "./themes";
-installThemeSelector();
 document.documentElement.classList.add("enhanced");
 const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
 const nav = document.getElementById("site-nav");
@@ -37,7 +37,3 @@ if (toggle && nav) {
   matchMedia("(max-width: 700px), (max-width: 1000px) and (max-height: 600px)").addEventListener("change", close);
 }
 installMotion();
-
-if (import.meta.env.DEV && document.querySelector("[data-design-preview]")) {
-  void import("./design-preview").then(({ installDesignPreview }) => installDesignPreview());
-}

@@ -1,6 +1,6 @@
 import { home, media, company } from "../content/site";
 import { PlatformMedia } from "./PlatformMedia";
-import { ApplicationIcon, CoreConcept } from "./PreviewGraphics";
+import { ApplicationIcon, CoreConcept } from "./HomeGraphics";
 import { Arrow, Kicker, type LinkTo } from "./Layout";
 import { StudyList } from "./Research";
 
@@ -179,7 +179,7 @@ export function Perception({ to }: { to: LinkTo }) {
   );
 }
 
-function Focus({ to, designPreview }: { to: LinkTo; designPreview: boolean }) {
+function Focus({ to }: { to: LinkTo }) {
   const { focus } = home;
   return (
     <section id="technology" className="focus section-light" aria-labelledby="technology-heading">
@@ -193,7 +193,7 @@ function Focus({ to, designPreview }: { to: LinkTo; designPreview: boolean }) {
               <p>{text}</p>
             </div>
           ))}
-          {designPreview ? <CoreConcept /> : null}
+          <CoreConcept />
         </div>
         <div className="section-links">
           <a className="text-link" href={to("technology/#capabilities")}>{focus.cta} <Arrow /></a>
@@ -226,7 +226,7 @@ function ResearchDemo({ to }: { to: LinkTo }) {
   );
 }
 
-function Collaboration({ to, designPreview }: { to: LinkTo; designPreview: boolean }) {
+function Collaboration({ to }: { to: LinkTo }) {
   const { collaboration } = home;
   return (
     <section id="collaboration" className="section-light pad-section" aria-labelledby="collaboration-heading">
@@ -239,7 +239,7 @@ function Collaboration({ to, designPreview }: { to: LinkTo; designPreview: boole
         <div className="focus-grid editorial-grid opportunity-grid">
           {collaboration.opportunities.map(({ title, text }, index) => (
             <div key={title}>
-              {designPreview ? <ApplicationIcon index={index} /> : null}
+              <ApplicationIcon index={index} />
               <h3>{title}</h3>
               <p>{text}</p>
             </div>
@@ -254,7 +254,7 @@ function Collaboration({ to, designPreview }: { to: LinkTo; designPreview: boole
   );
 }
 
-function Evidence({ to, designPreview }: { to: LinkTo; designPreview: boolean }) {
+function Evidence({ to }: { to: LinkTo }) {
   const { evidence } = home;
   return (
     <section id="from-the-lab" className="section-light pad-section" aria-labelledby="lab-heading">
@@ -269,7 +269,7 @@ function Evidence({ to, designPreview }: { to: LinkTo; designPreview: boolean })
             {evidence.metrics.map(({ value, label }) => (
               <div key={label}>
                 <dt>{label}</dt>
-                <dd>{designPreview && value === "24 agents" ? <>24<span className="metric-unit"> agents</span></> : value}</dd>
+                <dd>{value === "24 agents" ? <>24<span className="metric-unit"> agents</span></> : value}</dd>
               </div>
             ))}
           </dl>
@@ -306,16 +306,16 @@ function About() {
   );
 }
 
-export function Home({ to, designPreview = false }: { to: LinkTo; designPreview?: boolean }) {
+export function Home({ to }: { to: LinkTo }) {
   return (
     <>
       <Hero to={to} />
       <div className="editorial-flow">
         <Perception to={to} />
         <ResearchDemo to={to} />
-        <Focus to={to} designPreview={designPreview} />
-        <Collaboration to={to} designPreview={designPreview} />
-        <Evidence to={to} designPreview={designPreview} />
+        <Focus to={to} />
+        <Collaboration to={to} />
+        <Evidence to={to} />
         <About />
       </div>
     </>
