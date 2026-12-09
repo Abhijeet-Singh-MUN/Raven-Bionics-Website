@@ -52,17 +52,20 @@ export function ResearchIndex({ to }: { to: LinkTo }) {
         </a>
         <Kicker>Research archive</Kicker>
         <div className="section-intro">
-          <h1>Research.</h1>
-          <p>{researchArchive.description}</p>
+          <h1>{researchArchive.title}</h1>
+          <div className="editorial-copy">
+            {researchArchive.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
         </div>
         <nav className="research-categories" aria-label="Research categories">
           {researchCategories.map(({ id, label }) => (
             <a key={id} href={"#" + id}>{label}</a>
           ))}
         </nav>
-        {researchCategories.map(({ id, label }) => (
+        {researchCategories.map(({ id, label, description }) => (
           <section key={id} id={id} aria-labelledby={id + "-title"} className="archive-group">
             <h2 id={id + "-title"} className="archive-group-title">{label}</h2>
+            <p className="category-description">{description}</p>
             <StudyList to={to} group={id} />
           </section>
         ))}

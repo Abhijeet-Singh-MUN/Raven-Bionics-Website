@@ -1,88 +1,133 @@
 export const company = {
   name: "Raven Bionics",
-  description:
-    "A founder-led research venture investigating spatial intelligence, adaptive representations and coordinated autonomous systems.",
+  description: "An independent, research-led technology venture developing architectures for Physical AI, with a focus on spatial intelligence and autonomous systems.",
   founder: "",
   officialDetails: "",
-  email: "ravenbionics@gmail.com",
-  contactUrl: "mailto:ravenbionics@gmail.com",
-  contactLabel: "Email Raven Bionics",
+  email: "contact@ravenbionics.com"
 };
 
 export const navigation = [
-  { label: "Home", to: "" },
-  { label: "Research", to: "research/" },
-  { label: "Technology", to: "#technology" },
-  { label: "About", to: "#about" },
-  { label: "Contact", to: "#contact" },
+  {
+    label: "Home",
+    to: ""
+  },
+  {
+    label: "Technology",
+    to: "technology/"
+  },
+  {
+    label: "Research",
+    to: "research/"
+  },
+  {
+    label: "About",
+    to: "#about"
+  },
+  {
+    label: "Contact",
+    to: "#contact"
+  }
 ];
 
 export const home = {
   hero: {
-    label: "Independent research & development",
+    label: "Independent Research & Development",
     title: "Spatial Intelligence",
     emphasis: "for Autonomous Systems",
-    intro:
-      "We investigate how intelligent systems perceive their environments, build useful spatial memory, direct attention and adapt decisions under real resource constraints.",
-    primary: "Explore our research",
-    secondary: "View experiments",
+    intro: "Developing technology for autonomous systems to understand their surroundings, coordinate their actions and adapt to a changing world.",
+    primary: "Explore Our Technology",
+    secondary: "Our Research",
   },
   problem: {
-    label: "The perception problem",
-    title: "Intelligence begins with perception.",
-    text: "A machine observes only part of its surroundings. What information matters, which details deserve memory, and when should it observe again?",
-    caption:
-      "One environment, three illustrative representations: surfaces, semantic cues and coordinate-colored observations. Objects receive denser samples than terrain. These conceptual views are not sensor-derived reconstruction.",
+    label: "The Challenge",
+    title: "Intelligence in a Complex World",
+    paragraphs: [
+      "Physical environments are complex, dynamic and only partially observable. Autonomous systems must transform incomplete information into meaningful knowledge and effective action, within finite computational and physical resources.",
+      "We develop technologies to address this challenge.",
+    ],
+    caption: "Three illustrative views of the same terrain show surfaces, semantic cues and coordinate-colored observations. Object samples are denser than terrain samples.",
   },
-  focus: [
-    {
-      status: "Current research",
-      title: "Adaptive spatial memory",
-      text: "Where does another observation add detail? Our simulator stores range returns in a sparse grid and refines voxel maps around individual objects. A 3D semantic scene graph relates the objects in memory.",
-    },
-    {
-      status: "Current research",
-      title: "Attention in multi-agent systems",
-      text: "Simulated agents share observations of their surroundings. A heuristic directs additional sensing toward regions of interest, so we can examine what each revisit adds to the shared map.",
-    },
-    {
-      status: "Under investigation",
-      title: "Machine learning for selective sensing",
-      text: "Could a learned policy choose better places to look? We plan to compare its choices with the current heuristic under the same sensing budget and measure how much new evidence each collects.",
-    },
-    {
-      status: "Research horizon",
-      title: "World models for Physical AI",
-      text: "If one robot sees a change, how might the rest of its team anticipate it? We want to study collective intelligence by asking how agents could share predictions from learned world models.",
-    },
-  ],
   demo: {
-    studySlug: "adaptive-3d-reconstruction",
-    label: "Experimental platform",
-    title: "Inside the research system.",
-    text: "The simulator casts range rays and derives camera detections from scene metadata. It supplies object identities and poses. Agents use the resulting spatial memory to choose where to sense next. Telemetry records the returns and computational workload of those choices.",
+    label: "Our Development Platform",
+    title: "Autonomous Systems Research Platform",
+    text: "An integrated 3D environment for developing and evaluating autonomous systems, combining simulated sensing, adaptive spatial memory, multi-agent coordination and experimental data infrastructure.",
+    cta: "Discover the Platform",
+  },
+  focus: {
+    label: "Core Technology",
+    title: "Architectures for Physical AI",
+    pillars: [
+      {
+        title: "Spatial Intelligence",
+        text: "Transforming observations into structured, adaptive representations of the physical world.",
+      },
+      {
+        title: "Collective Intelligence",
+        text: "Coordinating agents, shared knowledge and complementary capabilities towards common objectives.",
+      },
+      {
+        title: "Adaptive Autonomy",
+        text: "Connecting environmental information and changing objectives to autonomous decisions.",
+      },
+      {
+        title: "Predictive Intelligence",
+        text: "Exploring learning architectures that anticipate changes and the consequences of actions.",
+      },
+    ],
+    cta: "Explore Our Technology",
+  },
+  collaboration: {
+    label: "Applications & Opportunities",
+    title: "Accelerating Physical AI Development",
+    text: "We are developing technology and infrastructure to support the next generation of autonomous systems.",
+    opportunities: [
+      {
+        title: "Simulation & Evaluation",
+        text: "Develop and investigate autonomous behavior in controlled, configurable environments.",
+      },
+      {
+        title: "Structured Robotics Data",
+        text: "Explore spatial, semantic and action-conditioned data for learning, research and evaluation.",
+      },
+      {
+        title: "Applied Research & Development",
+        text: "Collaborate on technological challenges in spatial computing, robotics and autonomous intelligence.",
+      },
+    ],
+    cta: "Explore Applications",
   },
   evidence: {
-    label: "Experimental evidence",
-    title: "From the lab.",
-    text: "Research studies and authored notes examining spatial memory, coordinated autonomous systems, experimental methodology and measurable computational trade-offs.",
-  },
-  outlook: {
-    label: "Research outlook",
-    title: "Beyond the current experiments.",
-    applications:
-      "An inspection robot has limited time to revisit a structure. Which surface needs another pass? Similar questions about allocating observations arise in industrial monitoring, scientific simulation and decision support.",
-    future:
-      "For predictive intelligence, we want to test whether combining different kinds of sensor data can help an agent anticipate its next observation. Further work in Agentic AI would ask how a language instruction could guide a team’s sensing priorities over a longer task.",
+    label: "Research & Engineering",
+    title: "From the Lab",
+    text: "Explore the experiments, engineering developments and scientific ideas advancing our technology.",
+    metrics: [
+      {
+        value: "24 agents",
+        label: "Comparative simulation workload",
+      },
+      {
+        value: "5.7×",
+        label: "Ray throughput from original baseline to v6",
+      },
+      {
+        value: "82×",
+        label: "Processing speedup in a matched object-memory workload",
+      },
+    ],
+    caption: "The 180-second browser comparison and the matched-input processing fixture measured separate workloads.",
   },
   about: {
-    label: "The organization",
-    title: "About Raven Bionics.",
-    text: "Raven Bionics is an independent, founder-led research and development venture studying spatial intelligence for autonomous systems. We use simulation to observe what agents remember, test how they direct attention and measure the computational cost of those decisions.",
+    label: "About Raven Bionics",
+    title: "Towards More Capable Intelligence",
+    paragraphs: [
+      "Raven Bionics is an independent, research-led technology venture working towards more adaptive, efficient and generalizable intelligence for physical systems.",
+      "Our approach brings together scientific inquiry, computational experimentation and engineering development.",
+    ],
   },
   contact: {
-    title: "Research inquiries",
-    text: "For technical questions, research conversations or collaboration, contact us by email.",
+    label: "Collaboration",
+    title: "Work with Us",
+    text: "We welcome research, technology development and commercial collaborations in robotics and Physical AI.",
   },
 };
 

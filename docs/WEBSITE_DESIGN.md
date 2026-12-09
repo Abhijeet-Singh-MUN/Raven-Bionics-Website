@@ -10,13 +10,14 @@ A charcoal and silver-blue trial gave the portrait a cooler cast. The mint accen
 
 ## Page structure
 
-`Layout.tsx` owns the masthead, home link, primary navigation, skip link, footer and public inquiry route. `Home.tsx` composes the identity, perception, focus, demonstration, evidence, outlook and organization sections. Change the composition in its Home function to reorder sections. `Research.tsx` owns the archive, publication header, figure, article body, results table and source links. Content lives in `src/content/`.
+`Layout.tsx` owns the masthead, home link, primary navigation, skip link, footer and public inquiry route. `Home.tsx` composes the identity, challenge, platform, core technology, applications, research evidence and About sections. The shared contact footer completes the homepage sequence. Change the composition in its Home function to reorder sections. `Research.tsx` owns the archive, publication header, figure, article body, results table and source links. Content lives in `src/content/`.
 
 Desktop uses a split editorial composition. Mobile places the portrait above the text with a separate crop, stacks feature columns, and offers a disclosure menu with Escape support. Tablet portrait retains a side-by-side hero and a shorter static sequence. The menu and page links are available when JavaScript is disabled. Buttons inside the terrain figure provide an alternative to scroll-driven state changes.
 
 ## Page addresses
 
-- `/` for the narrative and the technology, experiments, about and contact anchors.
+- `/` for the narrative and its existing technology, experiments, From the Lab, about and contact anchors.
+- `/technology/` for the platform showcase, observation-to-action architecture, capabilities, experimental data infrastructure, applications and supporting studies.
 - `/research/` for the archive.
 - `/research/adaptive-3d-reconstruction/` for Experiment 05.
 - `/research/incremental-computation/` for the optimization case study.
@@ -281,3 +282,20 @@ Saved valid preferences still restore before styling, so the default does not ov
 Chromium checked 320, 375, 390 and 430px portrait phones, a short 320×568 viewport, 667×375, 844×390 and 932×430 landscape, and an 820×1180 tablet. Twenty-one samples per responsive sequence kept the visible pupil inside the viewport and the portal within one CSS pixel of its rendered position. Reverse scrolling, full portal coverage, reduced motion, rotation and a DPR-3 touch-emulated phone passed.
 
 A browser comparison against the saved pre-change motion module matched all sampled desktop camera variables and portrait transforms exactly at 1280, 1440 and 1920px. Theme checks covered keyboard selection, focus, scrolling, persistence across refresh/navigation, the permanent recommendation highlight, current checkmark and compact-menu integration. Automated WCAG A/AA scans found no violations in tested menu states. Build and all five existing tests passed. Screenshots and numerical evidence are in .qa/mobile-eye-theme-menu/. Physical-device and Safari/Firefox verification remain outstanding.
+
+
+## Strategic content and Technology page (first revision)
+
+The homepage moves from the scientific thesis and four research pillars to the experimental platform, published evidence, future research, collaboration, About and Work with Us. Physical AI frames the organization’s broader work. Spatial intelligence and autonomous systems define its specialization. The simulator illustrates engineering capability and supports the research program.
+
+Technology uses the shared static renderer, palette tokens and editorial layouts. Its HTML diagram shows how environment, simulated sensing, representations, decision mechanisms and actions form a loop, with evaluation and recording alongside it. Predictive models and learned control sit in the research discussion. The Research archive retains existing URLs, categories, measured results and original publication links. The navigation points Technology to its own page. The established homepage fragments remain valid, and the contact section uses contact@ravenbionics.com.
+
+The homepage reuses the authentic simulator screenshot and existing terrain sequence. For a stronger demonstration, capture a cleared, short simulator recording that shows an observation updating spatial and semantic memory and changing the next sensing or task decision. Record the run identifier, profile and version, settings and capture date so the footage can be captioned accurately.
+
+## Business communication and progressive disclosure
+
+The homepage moves from identity and challenge to the simulator platform, core technology, practical value, From the Lab, About and the Work with Us footer. About carries the long-term ambition. The former standalone Dusk Slate Blue Research Outlook section is historical, and future development directions now have a place on the Technology page. The Woodland gradient continues into the aged-wood About surface and the shared deep forest footer.
+
+The homepage presents the founder-supplied simulator capture in the dark exhibit near the start. Short capability and application descriptions use full-width grids. Section links sit at the lower right on wide screens and align to the reading edge on mobile. Discover the Platform, Explore Our Technology and Explore Applications open relevant anchors on the Technology page. The homepage and archive retain the From the Lab return destination.
+
+The Technology page pairs the capture with an observation-to-action diagram and concrete engineering details. It links to the spatial-memory experiment and matched-workload study. Methods, measurements and references remain on their article routes. The [asset manifest](ASSET_MANIFEST.md) records the outstanding media needs.

@@ -127,22 +127,13 @@ export function Layout({
         <div className="shell">
           <div className="footer-head">
             <div>
-              <span className="eyebrow">Contact</span>
+              <Kicker>{home.contact.label}</Kicker>
               <h2>{home.contact.title}</h2>
             </div>
-            <div className="footer-copy">
-              <p>
-                {company.email
-                  ? "Get in touch about engineering questions and research collaboration."
-                  : home.contact.text}
-              </p>
-              <a
-                className="text-link"
-                href={
-                  company.email ? "mailto:" + company.email : company.contactUrl
-                }
-              >
-                {company.email || company.contactLabel}
+            <div className="footer-copy editorial-copy">
+              <p>{home.contact.text}</p>
+              <a className="text-link" href={"mailto:" + company.email}>
+                {company.email}
                 <Arrow diagonal />
               </a>
             </div>

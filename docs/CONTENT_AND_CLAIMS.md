@@ -1,16 +1,16 @@
 # Content and claims
 
-Raven Bionics is a founder-led independent R&D venture. The site describes experimental software and simulation-based work. Real-world validation, commercial deployments, customers, funding and learned perception require separate evidence.
+Raven Bionics is an independent, research-led technology venture focused on spatial intelligence and autonomous systems within Physical AI. The simulator is an experimental instrument. Claims about field validation, commercial deployments or trained perception require separate evidence.
 
 ## Editing
 
-Edit company identity, contact and hero copy in `src/content/site.ts`. Founder, official company details and email can stay empty. The founder supplied ravenbionics@gmail.com as the public contact address on 26 November 2026; footer and navigation direct to this email. Confirm mailbox access and test receiving before production publication.
+Edit company identity, homepage copy and the public contact address in src/content/site.ts. The shared Work with Us footer displays contact@ravenbionics.com and uses the same address in the mail link. Confirm receiving and replying before publication. Technology page content lives in src/content/technology.ts.
 
-Add to `studies` in `src/content/research.ts` with a stable slug, category, display date, title, summary, optional figure, sections and internal provenance. Archive entries use one of the four research category IDs in `group`. Homepage selections use `featured: true` and should be curated to approximately three entries. Founder writing uses `publishedAt` for ordering, and `originalUrl` for a discreet original LinkedIn publication link. The public research pages deliberately do not show a general Sources section; verified experimental notes and CSV supporting numerical claims remain stored with media. The archive, permanent article and sitemap are generated automatically. Set the homepage demo's studySlug to select a featured entry. A record can include the existing workload comparison table via resultsTable. Add new measurement tables with their own definitions and scope. Dates describe the study or catalogue publication as documented in its source notes.
+Add to `studies` in `src/content/research.ts` with a stable slug, category, display date, title, summary, optional figure, sections and internal provenance. Archive entries use one of the four research category IDs in `group`. Homepage selections use `featured: true` and should be curated to approximately three entries. Founder writing uses `publishedAt` for ordering, and `originalUrl` for a discreet original LinkedIn publication link. The public research pages deliberately do not show a general Sources section; verified experimental notes and CSV supporting numerical claims remain stored with media. The archive, permanent article and sitemap are generated automatically. A record can include the existing workload comparison table via resultsTable. Add new measurement tables with their own definitions and scope. Dates describe the study or catalogue publication as documented in its source notes.
 
 ## Research program
 
-The homepage labels each theme by evidence level. **Current research** covers implemented simulation methods documented in the case studies. **Under investigation** identifies a research question and the comparison needed to answer it. **Research horizon** covers longer-term directions such as learned world models for Physical AI. Potential applications describe settings where the questions arise. Add public methods and results before moving a theme into current research.
+The homepage introduces spatial intelligence, collective intelligence, adaptive autonomy and predictive intelligence. The Technology page distinguishes current simulation architecture, experimental evidence and prospective learning or prediction in context. Central coordination and metadata-derived sensing characterize the existing system. Commercial opportunity areas describe possible collaboration and development. Add public methods and results before promoting a direction to a demonstrated capability.
 
 ## Evidence
 
@@ -19,7 +19,7 @@ The homepage labels each theme by evidence level. **Current research** covers im
 - The optimization study compared seven historical implementations with 24 simulated agents on one host. Four observations per version use a common 180-second browser window. The CPU and heap measurements use a separate equal-input 35,938-cell fixture. See the source notes and frame-rate CSV in `public/media/research/` for methods, input sizes, versions and limitations.
 - The browser's throughput, matched-fixture CPU time and retained JS heap describe different quantities. Higher throughput does not establish accuracy or field performance. Retain each metric's units, baseline, workload and memory trade-off when revising copy.
 
-Terrain and raven imagery are illustrative. Future investigations and potential applications have their own sections. Record supporting evidence before promoting an objective to a demonstrated result. The source simulator repository is private; publish only reviewed extracts suitable for this public website.
+Terrain and raven imagery are illustrative. The Technology page gives future directions and possible applications their own sections. Record supporting evidence before promoting an objective to a demonstrated result. The source simulator repository is private; publish only reviewed extracts suitable for this public website.
 
 ## Editorial status (26 November 2026)
 

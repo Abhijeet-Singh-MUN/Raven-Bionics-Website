@@ -1,6 +1,6 @@
 # Raven Bionics Website
 
-A static publication for Raven Bionics, an independent robotics and spatial intelligence research venture. The homepage pairs a raven portrait and an illustrative terrain sequence with a measured simulator fixture. The research archive and its articles are complete HTML pages.
+A static website for Raven Bionics, an independent research-led technology venture focused on spatial intelligence and autonomous systems within Physical AI. The homepage introduces the simulation platform, core technology, applications and selected evidence. The Technology page shows the architecture and engineering details. The Research archive provides the supporting studies.
 
 ## Run locally
 
@@ -21,8 +21,9 @@ For the review URL used in this checkout, run the development server with `npm r
 ## Structure
 
 - `src/content/site.ts` holds company details, navigation, homepage copy, media paths and the eye focal point.
+- `src/content/technology.ts` holds the Technology page copy.
 - `src/content/research.ts` holds studies, methods, source links, measurements and figures.
-- `src/components/` renders shared navigation, the homepage, archive and publication pages.
+- `src/components/` renders shared navigation, the homepage, Technology page, archive and articles.
 - `src/render.tsx` renders complete documents using React on the build machine. `vite.config.ts` writes route inputs under ignored `.pages/` and produces `dist/`.
 - `src/client.ts` and `src/motion.ts` enhance the mobile menu and the two visual sequences. The browser downloads no React runtime.
 - `src/styles.css` defines design tokens, responsive layouts and local font faces. Font licenses ship with the output.

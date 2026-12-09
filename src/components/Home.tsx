@@ -1,5 +1,5 @@
 import { home, media, company } from "../content/site";
-import { studies, featuredFinding } from "../content/research";
+import { PlatformMedia } from "./PlatformMedia";
 import { Arrow, Kicker, type LinkTo } from "./Layout";
 import { StudyList } from "./Research";
 
@@ -53,11 +53,11 @@ export function Hero({ to }: { to: LinkTo }) {
             </h1>
             <p>{hero.intro}</p>
             <div className="actions">
-              <a className="button primary" href={to("research/")}>
+              <a className="button primary" href={to("technology/")}>
                 {hero.primary}
                 <Arrow />
               </a>
-              <a className="button secondary" href="#experiments">
+              <a className="button secondary" href={to("research/")}>
                 {hero.secondary}
                 <Arrow diagonal />
               </a>
@@ -91,7 +91,9 @@ export function Perception({ to }: { to: LinkTo }) {
         <Kicker>{home.problem.label}</Kicker>
         <div className="section-intro">
           <h2 id="problem-title">{home.problem.title}</h2>
-          <p>{home.problem.text}</p>
+          <div className="editorial-copy">
+            {home.problem.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
         </div>
         <div className="scene-journey" data-world data-stage="0">
           <figure className="scene">
@@ -175,123 +177,123 @@ export function Perception({ to }: { to: LinkTo }) {
     </section>
   );
 }
-export function Focus() {
+
+function Focus({ to }: { to: LinkTo }) {
+  const { focus } = home;
   return (
-    <section
-      id="technology"
-      className="focus section-light"
-      aria-label="Research focus"
-    >
+    <section id="technology" className="focus section-light" aria-labelledby="technology-heading">
       <div className="shell">
-        <h2 className="focus-heading">
-          <Kicker>Research focus</Kicker>
-        </h2>
-        <div className="focus-grid">
-          {home.focus.map(({ status, title, text }) => (
+        <Kicker>{focus.label}</Kicker>
+        <h2 className="editorial-heading" id="technology-heading">{focus.title}</h2>
+        <div className="focus-grid editorial-grid">
+          {focus.pillars.map(({ title, text }) => (
             <div key={title}>
-              <span className="focus-status">{status}</span>
               <h3>{title}</h3>
               <p>{text}</p>
             </div>
           ))}
         </div>
+        <div className="section-links">
+          <a className="text-link" href={to("technology/#capabilities")}>{focus.cta} <Arrow /></a>
+        </div>
       </div>
     </section>
   );
 }
-export function ResearchDemo({ to }: { to: LinkTo }) {
-  const study = studies.find((entry) => entry.slug === home.demo.studySlug)!;
+
+function ResearchDemo({ to }: { to: LinkTo }) {
+  const { demo } = home;
   const hasMedia = Boolean(media.demo.video || media.demo.poster);
-  const poster = media.demo.poster ? to(media.demo.poster) : undefined;
+
   return (
-    <section id="experiments" className="demo pad-section">
-      <div className={"shell demo-grid" + (hasMedia ? "" : " demo-text")}>
-        <div>
-          <Kicker>{home.demo.label}</Kicker>
-          <h2>{home.demo.title}</h2>
-          <p>{home.demo.text}</p>
-          <a className="text-link" href={to("research/" + study.slug + "/")}>
-            Read the research study <Arrow />
-          </a>
-        </div>
-        {hasMedia && (
-          <figure className="demo-frame">
-            {media.demo.video ? (
-              <video
-                controls
-                playsInline
-                preload="none"
-                poster={poster}
-                aria-label="Simulation demonstration"
-              >
-                <source src={to(media.demo.video)} />
-              </video>
-            ) : (
-              <a href={poster} aria-label="Open the full-size simulator screenshot">
-                <img
-                  src={poster}
-                  alt={media.demo.alt}
-                  width={media.demo.width}
-                  height={media.demo.height}
-                  loading="lazy"
-                />
-              </a>
-            )}
-            <figcaption>{media.demo.caption}</figcaption>
-          </figure>
-        )}
-      </div>
-    </section>
-  );
-}
-export function Evidence({ to }: { to: LinkTo }) {
-  return (
-    <section id="from-the-lab" className="section-light pad-section">
+    <section id="experiments" className="demo pad-section" aria-labelledby="platform-heading">
       <div className="shell">
-        <Kicker>{home.evidence.label}</Kicker>
-        <div className="section-intro">
-          <h2>{home.evidence.title}</h2>
-          <p>{home.evidence.text}</p>
-        </div>
-        <aside className="study-finding">
-          <h3>{featuredFinding.title}</h3>
-          <p>{featuredFinding.text}</p>
-        </aside>
-        <StudyList to={to} featured />
-        <div className="research-actions">
-          <a className="button" href={to("research/")}>View All Research</a>
-        </div>
-      </div>
-    </section>
-  );
-}
-export function Outlook() {
-  return (
-    <section className="outlook pad-section">
-      <div className="shell">
-        <Kicker>{home.outlook.label}</Kicker>
-        <div className="section-intro">
-          <h2>{home.outlook.title}</h2>
+        <div className={"demo-grid" + (hasMedia ? "" : " demo-text")}>
           <div>
-            <h3>Potential applications</h3>
-            <p>{home.outlook.applications}</p>
-            <h3>Longer-term research</h3>
-            <p>{home.outlook.future}</p>
+            <Kicker>{demo.label}</Kicker>
+            <h2 id="platform-heading">{demo.title}</h2>
+            <p>{demo.text}</p>
           </div>
+          <PlatformMedia to={to} />
+        </div>
+        <div className="section-links">
+          <a className="text-link" href={to("technology/#platform")}>{demo.cta} <Arrow /></a>
         </div>
       </div>
     </section>
   );
 }
-export function About() {
+
+function Collaboration({ to }: { to: LinkTo }) {
+  const { collaboration } = home;
   return (
-    <section id="about" className="section-light pad-section">
+    <section id="collaboration" className="section-light pad-section" aria-labelledby="collaboration-heading">
       <div className="shell">
-        <Kicker>{home.about.label}</Kicker>
-        <div className="section-intro">
-          <h2>{home.about.title}</h2>
-          <div>
-            <p>{home.about.text}</p>
+        <Kicker>{collaboration.label}</Kicker>
+        <div className="section-intro editorial-intro">
+          <h2 id="collaboration-heading">{collaboration.title}</h2>
+          <p>{collaboration.text}</p>
+        </div>
+        <div className="focus-grid editorial-grid opportunity-grid">
+          {collaboration.opportunities.map(({ title, text }) => (
+            <div key={title}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          ))}
+        </div>
+        <div className="section-links">
+          <a className="text-link" href={to("#contact")}>Discuss a Collaboration <Arrow /></a>
+          <a className="text-link" href={to("technology/#applications")}>{collaboration.cta} <Arrow /></a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Evidence({ to }: { to: LinkTo }) {
+  const { evidence } = home;
+  return (
+    <section id="from-the-lab" className="section-light pad-section" aria-labelledby="lab-heading">
+      <div className="shell">
+        <Kicker>{evidence.label}</Kicker>
+        <div className="section-intro editorial-intro">
+          <h2 id="lab-heading">{evidence.title}</h2>
+          <p>{evidence.text}</p>
+        </div>
+        <figure className="evidence-summary">
+          <dl className="evidence-measures">
+            {evidence.metrics.map(({ value, label }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <figcaption className="figure-note">
+            {evidence.caption}{" "}
+            <a href={to("research/incremental-computation/")}>See the comparative study.</a>
+          </figcaption>
+        </figure>
+        <StudyList to={to} featured />
+        <div className="section-links">
+          <a className="text-link" href={to("research/")}>View All Research <Arrow /></a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  const { about } = home;
+  return (
+    <section id="about" className="section-light pad-section" aria-labelledby="about-heading">
+      <div className="shell">
+        <Kicker>{about.label}</Kicker>
+        <div className="section-intro editorial-intro">
+          <h2 id="about-heading">{about.title}</h2>
+          <div className="editorial-copy">
+            {about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             {company.founder && <p>{company.founder}</p>}
             {company.officialDetails && <p>{company.officialDetails}</p>}
           </div>
@@ -300,16 +302,17 @@ export function About() {
     </section>
   );
 }
+
 export function Home({ to }: { to: LinkTo }) {
   return (
     <>
       <Hero to={to} />
       <div className="editorial-flow">
         <Perception to={to} />
-        <Focus />
         <ResearchDemo to={to} />
+        <Focus to={to} />
+        <Collaboration to={to} />
         <Evidence to={to} />
-        <Outlook />
         <About />
       </div>
     </>

@@ -1,8 +1,24 @@
 export const researchCategories = [
-  { id: "technical-proof", label: "Technical Proof & Experiments" },
-  { id: "research-articles", label: "Research Articles" },
-  { id: "engineering-notes", label: "Engineering Notes" },
-  { id: "perspectives", label: "Perspectives & Outlook" },
+  {
+    id: "technical-proof",
+    label: "Technical Proof & Experiments",
+    description: "Measured results, experimental methodologies and technical investigations.",
+  },
+  {
+    id: "research-articles",
+    label: "Research Articles",
+    description: "Scientific and technological ideas underlying our research and development.",
+  },
+  {
+    id: "engineering-notes",
+    label: "Engineering Notes",
+    description: "Architectural developments, implementation insights and computational challenges.",
+  },
+  {
+    id: "perspectives",
+    label: "Perspectives & Outlook",
+    description: "Broader scientific questions, technological trajectories and emerging possibilities.",
+  },
 ] as const;
 
 type ResearchGroup = (typeof researchCategories)[number]["id"];
@@ -65,14 +81,13 @@ export const metrics: ResearchMetric[] = [
   },
 ];
 
-export const featuredFinding = {
-  title: "The cost of retaining detail",
-  text: "In a matched 35,938-cell fixture, the time to update 96 observations and request a graph summary fell from 550.4 to 6.7 ms. The final implementation retained about 43% more JavaScript heap.",
-};
-
 export const researchArchive = {
-  description:
-    "Measured simulation studies and founder-authored research articles, engineering notes and development updates on spatial intelligence and multi-agent systems.",
+  title: "Research at Raven Bionics",
+  description: "Our research explores the scientific and engineering foundations of spatial intelligence, collective behavior and autonomous systems.",
+  intro: [
+    "Our research explores the scientific and engineering foundations of spatial intelligence, collective behavior and autonomous systems.",
+    "This archive brings together technical experiments, research articles, engineering developments and broader perspectives on the evolution of artificial intelligence and robotics."
+  ]
 };
 
 export const studies: Study[] = [

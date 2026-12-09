@@ -1,6 +1,8 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { Layout, urlFrom } from "./components/Layout";
 import { Home } from "./components/Home";
+import { Technology } from "./components/Technology";
+import { technology } from "./content/technology";
 import { ResearchIndex, Article } from "./components/Research";
 import { company, home } from "./content/site";
 import { studies, researchArchive } from "./content/research";
@@ -8,6 +10,7 @@ import { themeComparison, themeOptions, themeStorageKey } from "./content/themes
 
 export const routes = [
   "",
+  "technology/",
   "research/",
   ...studies.map((study) => "research/" + study.slug + "/"),
 ];
@@ -24,18 +27,15 @@ export function renderPage(route: string, siteUrl?: string) {
   const study = studies.find(
     (entry) => route === "research/" + entry.slug + "/",
   );
-  const heading =
-    study?.title ??
-    (route
-      ? "Research archive"
-      : "Spatial Intelligence for Autonomous Systems");
-  const title = escape(heading + " | " + company.name);
-  const description = escape(
-    study?.summary ??
-      (route
-        ? researchArchive.description
-        : home.hero.intro),
-  );
+  const isTechnology = route === "technology/";
+  const page = isTechnology ? "technology" : route ? "research" : "home";
+  const heading = study?.title ?? (isTechnology ? technology.title : route
+    ? researchArchive.title
+    : home.hero.title + " " + home.hero.emphasis);
+  const title = escape(heading.endsWith(company.name) ? heading : heading + " | " + company.name);
+  const description = escape(study?.summary ?? (isTechnology ? technology.description : route
+    ? researchArchive.description
+    : home.hero.intro));
   const fullUrl = siteUrl && new URL(route, siteUrl).href;
   const imagePath = "media/identity/social.jpg";
   const image = siteUrl ? new URL(imagePath, siteUrl).href : to(imagePath);
@@ -50,6 +50,8 @@ export function renderPage(route: string, siteUrl?: string) {
     <Layout route={route}>
       {study ? (
         <Article study={study} to={to} />
+      ) : isTechnology ? (
+        <Technology to={to} />
       ) : route ? (
         <ResearchIndex to={to} />
       ) : (

@@ -24,15 +24,18 @@ Paths below are relative to `public/` unless indicated. Media is served locally.
 
 Use `src/content/site.ts` for illustrative media, eye position and the optional video. Use `src/content/research.ts` for evidence figures and contextual captions. Keep research assets accompanied by provenance and distinguish simulated output from illustrations. Update this inventory, regenerate the social image when replacing the portrait, then build and inspect a wide screen, a phone and reduced-motion mode. See [motion and media](MOTION_AND_MEDIA.md) for the alignment and fallback contracts.
 
-## Authentic simulator capture brief
+## Authentic media requirements
 
-The initial search found no usable captures in the local simulator checkouts. The founder subsequently supplied three authentic screenshots and six research infographics. Exact originals are saved in assets/research-originals with SHA-256 hashes in inventory.json. This local source archive is git-ignored and excluded from deployment.
+The platform showcase uses the founder-supplied 15 November 2026 simulator screenshot. It presents an actual interface, sensing overlays and accumulated point-cloud view. The Home terrain stages and Technology architecture diagram serve as explanatory illustrations.
 
-- Homepage, Inside the research system. Supply a real 1920 × 1080 or larger landscape screenshot showing agents, simulated range observations and spatial memory in one legible view. Set media.demo.poster, alt and caption in src/content/site.ts. The founder-supplied 15 November screenshot is now featured with its original framing.
-- Optional homepage recording. Supply a 45–90 second MP4 or WebM of the same named run, with a representative poster and concise text description. Set media.demo.video. Playback uses controls, with no autoplay.
-- Spatial-memory article. Supply a real capture showing the relevant spatial memory and attention view. Add it to the article's optional figure with a precise caption. The generated architecture illustration has been removed from this page.
-- Every capture needs its simulator commit, experiment ID, loaded profile and capability versions, seed/settings, capture date, view mode and any relevant limitations. Check the visible UI for private information before adding the file to public/media/research/.
-- The measured application-throughput chart, CSV and methodology notes remain usable in the performance study.
+| Section | Capture and communication purpose | Preferred format |
+| --- | --- | --- |
+| Homepage platform | Show a short, legible run with agent motion, simulated range observations and visible spatial memory updates. Establish that the platform functions as a development environment. | 20–35 second MP4 (H.264) or WebM, 1920 × 1080 or larger, with a representative static poster and a text description. |
+| Technology platform and architecture | Show one observation adding evidence to spatial memory and a later change in sensing priority or task selection. Include only steps whose relationship can be established from the run and logs. | 45–75 second annotated MP4 or WebM at 1920 × 1080, or two to four full-width stills from a single versioned run with brief captions. |
+| Technology experimental infrastructure and data | Provide a cleared sample that aligns recorded poses, observations, semantic state and actions from a known run. Explain which fields are actually captured and what they can support. | Small downloadable JSONL or CSV excerpt with field definitions, units and a readable preview. |
+| Spatial-memory research article | Show the state and view corresponding to the article’s documented fixture or separately caption a representative run. Help readers relate the visible representation to the named workload. | Native simulator PNG at 1600 px wide or larger with run and view metadata. |
+
+Record simulator commit, experiment ID, loaded profile and capability versions, seed and settings, date, view mode and limitations. Check publication permission and visible UI contents. Distinguish representative footage from the run used to measure any published result. Exact original media and hashes are inventoried in the local, non-deployed research media archive when available.
 
 ## Earlier logo concept review (superseded by selected perched raven)
 
