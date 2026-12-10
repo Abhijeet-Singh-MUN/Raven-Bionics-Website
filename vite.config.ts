@@ -2,40 +2,37 @@ import { defineConfig, loadEnv } from "vite";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { renderPage, renderResearchRedirect, routes } from "./src/render";
+import { renderNotFound, renderPage, renderResearchRedirect, routes } from "./src/render";
 import { researchRedirects } from "./src/content/research";
+import { productionOrigin } from "./src/seo";
 
 const project = dirname(fileURLToPath(import.meta.url));
-const pages = resolve(project, ".pages");
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, project, "");
-  const origin =
-    env.SITE_URL ||
-    env.CF_PAGES_URL ||
-    (env.VERCEL_PROJECT_PRODUCTION_URL
-      ? "https://" + env.VERCEL_PROJECT_PRODUCTION_URL
-      : "https://abhijeet-singh-mun.github.io/Raven-Bionics-Website/");
-  const siteUrl = new URL(origin.endsWith("/") ? origin : origin + "/").href;
+  const isCloudflare = env.CF_PAGES === "1" || Boolean(env.CF_PAGES_BRANCH);
+  const indexable = command === "build" && mode === "production" &&
+    (!isCloudflare || env.CF_PAGES_BRANCH === "main");
+  const pages = resolve(project, ".pages", indexable ? "production" : "preview");
+
   const routeInputs = routes.map((route) => {
     const file = resolve(pages, route, "index.html");
     mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, renderPage(route, siteUrl));
+    writeFileSync(file, renderPage(route, indexable));
     return file;
   });
   const redirects = researchRedirects.map(({ from, to }) => {
     const file = resolve(pages, from, "index.html");
     mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, renderResearchRedirect(from, to, siteUrl));
+    writeFileSync(file, renderResearchRedirect(from, to));
     return file;
   });
-  const robots =
-    "User-agent: *\nAllow: /\n" +
-    "Sitemap: " +
-    new URL("sitemap.xml", siteUrl).href +
-    "\n";
+  const sitemap = new URL("sitemap.xml", productionOrigin).href;
+  const robots = "User-agent: *\nAllow: /\n" + (indexable ? "Sitemap: " + sitemap + "\n" : "");
+
   return {
     root: pages,
     base: "./",
+    appType: "mpa",
     publicDir: resolve(project, "public"),
     resolve: { alias: { "/@site": resolve(project, "src") } },
     server: { fs: { allow: [project] } },
@@ -56,26 +53,22 @@ export default defineConfig(({ mode }) => {
               `/${from.slice(0, -1)} /${to} 301`,
             ]).join("\n") + "\n",
           });
-          this.emitFile({
-            type: "asset",
-            fileName: "robots.txt",
-            source: robots,
-          });
-          this.emitFile({
-            type: "asset",
-            fileName: "sitemap.xml",
-            source:
-              '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-              routes
-                .map(
-                  (r) =>
-                    "<url><loc>" +
-                    new URL(r, siteUrl).href.replaceAll("&", "&amp;") +
-                    "</loc></url>",
-                )
-                .join("") +
-              "</urlset>",
-          });
+          this.emitFile({ type: "asset", fileName: "404.html", source: renderNotFound() });
+          this.emitFile({ type: "asset", fileName: "robots.txt", source: robots });
+
+          if (indexable) {
+            const locations = routes.map((route) =>
+              "<url><loc>" + new URL(route, productionOrigin).href.replaceAll("&", "&amp;") + "</loc></url>",
+            ).join("\n");
+            this.emitFile({
+              type: "asset",
+              fileName: "sitemap.xml",
+              source: '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                + locations + "\n</urlset>\n",
+            });
+          } else {
+            this.emitFile({ type: "asset", fileName: "_headers", source: "/*\n  X-Robots-Tag: noindex\n" });
+          }
           for (const [name, pkg] of [
             ["dm-sans", "@fontsource-variable/dm-sans"],
             ["instrument-serif", "@fontsource/instrument-serif"],
@@ -83,10 +76,7 @@ export default defineConfig(({ mode }) => {
             this.emitFile({
               type: "asset",
               fileName: "licenses/" + name + ".txt",
-              source: readFileSync(
-                resolve(project, "node_modules", pkg, "LICENSE"),
-                "utf8",
-              ),
+              source: readFileSync(resolve(project, "node_modules", pkg, "LICENSE"), "utf8"),
             });
           }
         },

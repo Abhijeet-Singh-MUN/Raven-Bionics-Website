@@ -2,11 +2,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { Layout, urlFrom } from "./components/Layout";
 import { Home } from "./components/Home";
 import { Technology } from "./components/Technology";
-import { technology } from "./content/technology";
 import { ResearchIndex, ResearchLandscape, Article } from "./components/Research";
-import { company, home } from "./content/site";
-import { studies, researchArchive } from "./content/research";
-import { landscape, landscapeRoute } from "./content/landscape";
+import { company } from "./content/site";
+import { researchAuthor, studies } from "./content/research";
+import { landscapeRoute } from "./content/landscape";
+import { pageMetadata, productionOrigin } from "./seo";
 
 export const routes = [
   "",
@@ -15,6 +15,7 @@ export const routes = [
   landscapeRoute,
   ...studies.map((study) => "research/" + study.slug + "/"),
 ];
+
 const escape = (value: string) =>
   value.replace(
     /[&<>"']/g,
@@ -23,41 +24,51 @@ const escape = (value: string) =>
         c
       ]!,
   );
-export function renderPage(route: string, siteUrl?: string) {
-  const to = urlFrom(route);
-  const study = studies.find(
-    (entry) => route === "research/" + entry.slug + "/",
+
+function getMetadataTags(route: string, study: (typeof studies)[number] | undefined) {
+  const { title, description, canonical, image, category, structuredData } = pageMetadata(route, study);
+  return renderToStaticMarkup(
+    <>
+      <title>{title}</title>
+      <meta name="description" content={description} />
+      <link rel="canonical" href={canonical} />
+      <meta property="og:site_name" content={company.name} />
+      <meta property="og:type" content={study ? "article" : "website"} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={canonical} />
+      <meta property="og:image" content={image.url} />
+      <meta property="og:image:type" content={image.type} />
+      <meta property="og:image:width" content={String(image.width)} />
+      <meta property="og:image:height" content={String(image.height)} />
+      <meta property="og:image:alt" content={image.alt} />
+      {study && <meta property="article:author" content={researchAuthor.profile} />}
+      {category && <meta property="article:section" content={category} />}
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={image.url} />
+      <meta name="twitter:image:alt" content={image.alt} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+      />
+    </>,
   );
+}
+
+export function renderPage(route: string, indexable: boolean) {
+  const to = urlFrom(route);
+  const study = studies.find((entry) => route === "research/" + entry.slug + "/");
   const isTechnology = route === "technology/";
-  const isLandscape = route === landscapeRoute;
   const page = isTechnology ? "technology" : route ? "research" : "home";
-  const publication = isLandscape
-    ? { title: landscape.title, description: landscape.intro[1] }
-    : researchArchive;
-  const metadata = isTechnology ? technology : route ? publication : {
-    title: home.hero.title + " " + home.hero.emphasis,
-    description: home.hero.intro,
-  };
-  const heading = study?.title ?? metadata.title;
-  const title = escape(heading.endsWith(company.name) ? heading : heading + " | " + company.name);
-  const description = escape(study?.summary ?? metadata.description);
-  const fullUrl = siteUrl && new URL(route, siteUrl).href;
-  const imagePath = "media/identity/social.jpg";
-  const image = siteUrl ? new URL(imagePath, siteUrl).href : to(imagePath);
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: company.name,
-    description: company.description,
-    ...(siteUrl && { url: siteUrl }),
-  };
   const body = renderToStaticMarkup(
     <Layout route={route}>
       {study ? (
         <Article study={study} to={to} />
       ) : isTechnology ? (
         <Technology to={to} />
-      ) : isLandscape ? (
+      ) : route === landscapeRoute ? (
         <ResearchLandscape to={to} />
       ) : route ? (
         <ResearchIndex to={to} />
@@ -68,21 +79,27 @@ export function renderPage(route: string, siteUrl?: string) {
   );
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c1d17">
-<title>${title}</title><meta name="description" content="${description}">
-<meta property="og:site_name" content="Raven Bionics"><meta property="og:type" content="${study ? "article" : "website"}"><meta property="og:title" content="${title}">
-<meta property="og:description" content="${description}"><meta property="og:image" content="${escape(image)}"><meta name="twitter:card" content="summary_large_image">
-${fullUrl ? '<link rel="canonical" href="' + escape(fullUrl) + '"><meta property="og:url" content="' + escape(fullUrl) + '">' : ""}
+${indexable ? "" : '<meta name="robots" content="noindex">'}
+${getMetadataTags(route, study)}
 <link rel="icon" href="${to("media/identity/favicon.svg")}" type="image/svg+xml">
-<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>
 <script type="module" src="/@site/client.ts"></script></head><body data-page="${page}">${body}</body></html>`;
 }
 
-export function renderResearchRedirect(from: string, destination: string, siteUrl: string) {
+export function renderResearchRedirect(from: string, destination: string) {
   const target = escape(urlFrom(from)(destination));
-  const canonical = escape(new URL(destination, siteUrl).href);
+  const canonical = escape(new URL(destination, productionOrigin).href);
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Publication moved | ${escape(from)}</title><meta name="robots" content="noindex">
 <link rel="canonical" href="${canonical}"><meta http-equiv="refresh" content="0;url=${target}">
 </head><body><main id="main"><h1>Publication moved</h1><p><a href="${target}">Continue to the consolidated publication</a></p></main></body></html>`;
+}
+
+export function renderNotFound() {
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0c1d17"><title>Page not found | Raven Bionics</title>
+<style>body { margin: 0; background: #f7f2e8; color: #202d22; font: 1rem/1.6 system-ui, sans-serif; } main { margin: 10vh auto; max-width: 36rem; padding: 1.5rem; } a { color: #745125; } a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }</style>
+</head><body><main id="main"><p>Raven Bionics</p><h1>Page not found</h1>
+<p>The address may have changed. Visit the <a href="/">homepage</a> or browse the <a href="/research/">Research Archive</a>.</p></main></body></html>`;
 }

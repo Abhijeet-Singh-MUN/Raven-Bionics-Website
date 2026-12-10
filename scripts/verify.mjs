@@ -12,7 +12,7 @@ function descendants(dir) {
   });
 }
 const files = descendants(dist);
-const pages = files.filter((file) => file.endsWith(".html"));
+const pages = files.filter((file) => file.endsWith(".html") && file !== join(dist, "404.html"));
 const canonicalPages = pages.filter((page) =>
   !readFileSync(page, "utf8").includes('name="robots" content="noindex"'),
 );
@@ -179,4 +179,90 @@ test("superseded publication URLs redirect to canonical editions", () => {
     assert.ok(html.includes('name="robots" content="noindex"'));
     assert.ok(html.includes('http-equiv="refresh" content="0;url=../..' + canonical + '"'));
   }
+});
+
+test("production pages share canonical search and social metadata", () => {
+  const origin = "https://ravenbionics.com";
+  const descriptions = new Set();
+  assert.equal(existsSync(join(dist, "_headers")), false, "production must not have a preview robots header");
+  for (const file of canonicalPages) {
+    const html = readFileSync(file, "utf8");
+    const route = relative(dist, file).split(sep).join("/").replace(/index\.html$/, "");
+    const canonical = origin + "/" + route;
+    const property = (name) => html.match(new RegExp('<meta property="' + name + '" content="([^"]+)"/>'))?.[1];
+    const meta = (name) => html.match(new RegExp('<meta name="' + name + '" content="([^"]+)"/>'))?.[1];
+    assert.ok(html.includes('rel="canonical" href="' + canonical + '"'));
+    assert.equal(property("og:url"), canonical);
+    assert.ok(property("og:title"));
+    assert.ok(meta("description"));
+    descriptions.add(meta("description"));
+    assert.equal(property("og:description"), meta("description"));
+    assert.equal(meta("twitter:description"), meta("description"));
+    assert.equal(meta("twitter:card"), "summary_large_image");
+    for (const tag of ["og:image:width", "og:image:height"]) assert.ok(Number(property(tag)) > 0);
+    assert.ok(property("og:image:alt"));
+    assert.equal(meta("twitter:image:alt"), property("og:image:alt"));
+    assert.equal(meta("twitter:image"), property("og:image"));
+    const image = new URL(property("og:image"));
+    assert.equal(image.origin, origin);
+    assert.ok(existsSync(join(dist, image.pathname.slice(1))));
+    assert.match(property("og:image:type"), /^image\/(?:jpeg|png)$/);
+
+    const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+    const entities = new Map(schema["@graph"].map((entity) => [entity["@type"], entity]));
+    const org = entities.get("Organization");
+    const site = entities.get("WebSite");
+    const page = entities.get("WebPage") ?? entities.get("CollectionPage");
+    assert.equal(schema["@context"], "https://schema.org");
+    assert.equal(org["@id"], origin + "/#organization");
+    assert.equal(org.logo, origin + "/media/identity/perched-raven.svg");
+    assert.equal(site.publisher["@id"], org["@id"]);
+    assert.equal(page["@id"], canonical + "#webpage");
+    assert.equal(page.isPartOf["@id"], site["@id"]);
+
+    if (route) {
+      const trail = entities.get("BreadcrumbList");
+      assert.equal(page.breadcrumb["@id"], trail["@id"]);
+      assert.equal(trail.itemListElement[0].item, origin + "/");
+      assert.equal(trail.itemListElement.at(-1).item, canonical);
+      assert.deepEqual(trail.itemListElement.map((item) => item.position),
+        trail.itemListElement.map((_, index) => index + 1));
+    }
+    const article = entities.get("Article");
+    const author = entities.get("Person");
+    if (article) {
+      assert.equal(property("og:type"), "article");
+      assert.equal(author.name, "Abhijeet Singh");
+      assert.equal(article.author["@id"], author["@id"]);
+      assert.equal(author.worksFor["@id"], org["@id"]);
+      assert.equal(org.founder["@id"], author["@id"]);
+      assert.equal(article.publisher["@id"], org["@id"]);
+      assert.equal(article.mainEntityOfPage["@id"], page["@id"]);
+      assert.equal(page.mainEntity["@id"], article["@id"]);
+      assert.equal(property("article:author"), author.sameAs[0]);
+      assert.equal(property("article:section")?.replaceAll("&amp;", "&"), article.articleSection);
+      assert.match(article.isBasedOn.url, /^https:\/\/www\.linkedin\.com\/(?:pulse|posts)\//);
+      const verifiedDate = html.match(/<time dateTime="([^"]+)">/)?.[1];
+      assert.equal(article.isBasedOn.datePublished, verifiedDate);
+      assert.equal(article.datePublished, undefined);
+      assert.equal(article.dateModified, undefined);
+    } else {
+      assert.equal(property("og:type"), "website");
+      assert.equal(author, undefined);
+    }
+    if (route === "research/landscape/") {
+      assert.equal(page["@type"], "CollectionPage");
+      assert.equal(article, undefined);
+    }
+  }
+  assert.equal(descriptions.size, canonicalPages.length);
+});
+
+test("the standalone Cloudflare Pages 404 is excluded from crawling and the sitemap", () => {
+  const fallback = readFileSync(join(dist, "404.html"), "utf8");
+  assert.match(fallback, /<h1>Page not found<\/h1>/);
+  assert.match(fallback, /name="robots" content="noindex"/);
+  assert.match(fallback, /href="\/research\/"/);
+  assert.doesNotMatch(fallback, /rel="canonical"/);
+  assert.doesNotMatch(readFileSync(join(dist, "sitemap.xml"), "utf8"), /404\.html/);
 });
